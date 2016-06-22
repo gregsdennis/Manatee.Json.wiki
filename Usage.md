@@ -2,7 +2,6 @@
 
 JSON constructs can be created directly through the use of the implicit cast operators:
 
-    :::c#
     JsonValue jsonBool = false;
     JsonValue jsonNum = 42;
     JsonValue jsonString = "aString";
@@ -11,7 +10,6 @@ JSON constructs can be created directly through the use of the implicit cast ope
 
 The above code creates five `JsonValue` instances.  To access these values, use these properties:
 
-    :::c#
     jsonBool.Boolean
     jsonNum.Number
     jsonString.String
@@ -22,7 +20,6 @@ If a get accessor is used that does not correspond with the `JsonValue`’s type
 
 These declarations can be combined in the same way as when declaring any other object.  For example, a moderately complex `JsonObject` can be built as follows:
 
-    :::c#
     var json = new JsonObject
         {
             {"boolean", true},
@@ -42,7 +39,6 @@ The object’s structure, and ultimately its output, is quite apparent directly 
 
 Since `JsonObject` and `JsonArray` are implemented as strongly typed collections, all of the underlying operations (e.g. `Add()`, `AddRange()`, etc.) are accessible, including LINQ.  As such, the following statements are valid:
 
-    :::c#
     json.Add("newItem", "a new string");
     var onlyStrings = json.Select(jkv => jkv.Value.Type == JsonValueType.String).ToJson();
 
@@ -50,7 +46,6 @@ Here, the `ToJson()` method is an extension method on the `IEnumerable<KeyValueP
 
 As you can see, creating these constructs is quite easy and very readable.  As is expected, calling `json.ToString()` yields:
 
-    :::json
     {"boolean":true,"number":42,"string":"a string","null":null,"array":[6.7,true,"a value"],"object",{"aKey":42,"anotherKey":false}}
 
 Furthermore, feeding this output back into the `JsonObject` constructor yields the original structure (although using new instances).
