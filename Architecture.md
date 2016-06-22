@@ -4,13 +4,14 @@ The structure of JSON is quite simple.  You can read about the language on[json.
 
 Each of the JSON constructs can be mapped to a .Net construct as follows:
 
-| JSON | ↔ | .Net
-|||-
-| object | ↔ | Dictionary
-| array | ↔ | List
-| boolean | ↔ | Boolean
-| numeric | ↔ | Double
-| string | ↔ | String
+<table>
+<tr><th>JSON</th><th>↔</th><th>.Net</th></tr>
+<tr><td>object</td><td>↔</td><td>Dictionary</td><tr>
+<tr></td><td>array</td><td>↔</td><td>List</td><tr>
+<tr></td><td>boolean</td><td>↔</td><td>Boolean</td><tr>
+<tr></td><td>numeric</td><td>↔</td><td>Double</td><tr>
+<tr></td><td>string</td><td>↔</td><td>String</td><tr>
+</table>
 
 This JSON structure is implemented in .Net through three classes: `JsonValue`, `JsonObject`, and `JsonArray`.
 
