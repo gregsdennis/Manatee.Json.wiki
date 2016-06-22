@@ -1,6 +1,6 @@
 ####ARCHITECTURE
 
-The structure of JSON is quite simple.  You can read about the language on[json.org](http://json.org).
+The structure of JSON is quite simple.  You can read about the language on [json.org](http://json.org).
 
 Each of the JSON constructs can be mapped to a .Net construct as follows:
 
@@ -26,12 +26,3 @@ Similarly to the `JsonObject` class, the `JsonArray` class is implemented as `Li
 Each of these three classes override the `ToString()` method to correctly output in a JSON format.
 
 Implicit casts from `JsonObject`, `JsonArray`, `string`, `double`, and `bool` were created in `JsonValue` to simplify coding and readability.  Also, comparison operators were overridden for the `JsonValue` class.  You can read more on these casts and operators on the [Usage](/gregsdennis/manatee.json/wiki/Usage/) page.
-
-[Home](/gregsdennis/manatee.json/wiki/Home/) | 
-Architecture | 
-[Usage](/gregsdennis/manatee.json/wiki/Usage/) | 
-[Serialization](/gregsdennis/manatee.json/wiki/Serialization/) |
-[Schema](/gregsdennis/manatee.json/wiki/Schema/) | 
-[JSONPath](/gregsdennis/manatee.json/wiki/Path/) | 
-[XML Conversion](/gregsdennis/manatee.json/wiki/XML/) | 
-[Support](/gregsdennis/manatee.json/wiki/Support/)
