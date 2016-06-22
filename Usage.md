@@ -60,11 +60,12 @@ While parsing JSON data (through either the `JsonObject` constructor or `JsonVal
 
 Here are a few examples:
 
-| JSON | Error | Error Message
-|||-
-| `{"first":4,"int":no}` | `no` is not a predefined JSON value | Value not recognized: 'no} '. Path: '$.int'
-| `["first",4,"int",no]` | `no` is not a predefined JSON value | Value not recognized: 'no] '. Path: '$[3]'
-| `{"first":4,int:"no"}` | `int` should be a string value: `"int"` | Expected key. Path: '$.first'
+<table>
+<tr><th>JSON</th><th>Error</th><th>Error Message</th></tr>
+<tr><td><code>{"first":4,"int":no}</code></td><td><code>no</code> is not a predefined JSON value</td><td>Value not recognized: 'no} '. Path: '$.int'</td></tr>
+<tr><td><code>["first",4,"int",no]</code></td><td><code>no</code> is not a predefined JSON value</td><td>Value not recognized: 'no] '. Path: '$[3]'</td></tr>
+<tr><td><code>{"first":4,int:"no"}</code></td><td><code>int</code> should be a string value: <code>"int"</code></td><td>Expected key. Path: '$.first'</td></tr>
+</table>
 
 As shown, the error message will give information as to what went wrong and where the error occurred.  The location is given in [JSONPath](http://goessner.net/articles/JsonPath/) notation.  In the last example, the key could not be determined from the input, so it gave the last-recognized key.
 
