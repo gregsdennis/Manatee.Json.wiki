@@ -305,12 +305,3 @@ The static class JsonSchemaFactory contains several methods which can aid in the
 Manatee.Json's schema implementation has been designed using the latest draft of JSON Schema: Draft-04.  This is a self-validating schema which serves as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, the Draft-04 schema has been created for you as a static property of the `JsonSchema` class.
 
 Also available is an empty schema which can be used to declare that a property may be of any type.  However, this is the default when creating a new instance of `JsonSchemaPropertyDefinition`, so you will not likely need this property often.
-
-[Home](/gregsdennis/manatee.json/wiki/Home/) | 
-[Architecture](/gregsdennis/manatee.json/wiki/Architecture/) | 
-[Usage](/gregsdennis/manatee.json/wiki/Usage) | 
-[Serialization](/gregsdennis/manatee.json/wiki/Serialization/) |
-Schema | 
-[JSONPath](/gregsdennis/manatee.json/wiki/Path/) | 
-[XML Conversion](/gregsdennis/manatee.json/wiki/XML/) | 
-[Support](/gregsdennis/manatee.json/wiki/Support/)
