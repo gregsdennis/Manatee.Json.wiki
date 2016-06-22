@@ -141,12 +141,3 @@ The return is the `JsonPath` instance.  It's really that simple.  The benefit of
 #####Working with `JsonPath`
 
 Evaluating JSONPaths is easy.  The `JsonPath` class exposes the `Evaluate(JsonValue)` method.  This method will return a `JsonArray` containing all matches (or empty if there were none).
-
-[Home](/gregsdennis/manatee.json/wiki/Home/) | 
-[Architecture](/gregsdennis/manatee.json/wiki/Architecture/) | 
-[Usage](/gregsdennis/manatee.json/wiki/Usage) | 
-[Serialization](/gregsdennis/manatee.json/wiki/Serialization/) | 
-[Schema](/gregsdennis/manatee.json/wiki/Schema/) | 
-JSONPath | 
-[XML Conversion](/gregsdennis/manatee.json/wiki/XML/) | 
-[Support](/gregsdennis/manatee.json/wiki/Support/)
