@@ -69,12 +69,3 @@ Here are a few examples:
 As shown, the error message will give information as to what went wrong and where the error occurred.  The location is given in [JSONPath](http://goessner.net/articles/JsonPath/) notation.  In the last example, the key could not be determined from the input, so it gave the last-recognized key.
 
 `JsonValue.Parse()` will fail quickly at the first error.
-
-[Home](/gregsdennis/manatee.json/wiki/Home/) | 
-[Architecture](/gregsdennis/manatee.json/wiki/Architecture/) | 
-Usage | 
-[Serialization](/gregsdennis/manatee.json/wiki/Serialization/) |
-[Schema](/gregsdennis/manatee.json/wiki/Schema/) | 
-[JSONPath](/gregsdennis/manatee.json/wiki/Path/) | 
-[XML Conversion](/gregsdennis/manatee.json/wiki/XML/) | 
-[Support](/gregsdennis/manatee.json/wiki/Support/)
