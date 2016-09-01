@@ -8,41 +8,183 @@ More information about JSON Schema can be found at [json-schema.org](http://json
 
 In Manatee.Json, JSON Schema are defined using the `JsonSchema` class, which can be found in the `Manatee.Json.Schema` namespace.  This object contains the properties you'll need to validate any JSON object.  Let's take a look at this object in a bit more detail to understand all of the parts of a JSON Schema.
 
-|Property|Validates|Description|
-|:-:|:-:|:-|
-|`Id`|Any|This is a string value which defines an id for this schema.  Value must be a URI.  (It is planned to cache this ID upon creation so that this value can be used with a `JsonSchemaReference`.)
-|`Schema`|Any|This will usually be the same value as the `Id` property, but may be different.  Value must be a URI.  It is used to identify a schema which governs the valid shape of this schema.  If left null, the default to be used is the JSON Schema Draft-04 document.|
-|`Title`|Any|Provides a title for this schema.  This is informational only and does not affect validation.|
-|`Description`|Any|Provides a description for this schema.  This is informational only and does not affect validation.|
-|`Default`|Any|Defines a default value.  This may be any value.|
-|`MultipleOf`|Numbers|Defines a required divisor for accepted values.|
-|`Maximum`|Numbers|Defines a maximum for accepted values.|
-|`ExclusiveMaximum`|Numbers|Defines whether the value in the `Maximum` property is acceptable.|
-|`Minimum`|Numbers|Defines a minimum for accepted values.|
-|`ExclusiveMinimum`|Numbers|Defines whether the value in the `Minimum` property is acceptable.|
-|`MaxLength`|Strings|Defines a maximum number of characters.|
-|`MinLength`|Strings|Defines a minimum number of characters.|
-|`Pattern`|Strings|Defines a regular expression for which acceptable values must pass validation.|
-|`AdditionalItems`|Arrays|Defines whether additional items are allowed in acceptable values.  May be `True`, `False`, or a JSON schema.|
-|`Items`|Arrays|Defines a JSON schema or sequence of JSON schemata to validate contained elements.|
-|`MaxItems`|Arrays|Defines a maximum number of elements allowed.|
-|`MinItems`|Arrays|Defines a minimum number of elements allowed.|
-|`UniqueItems`|Arrays|Defines whether each element must be unique.|
-|`MaxProperties`|Objects|Defines a maximum number of properties allowed.|
-|`MinProperties`|Objects|Defines a minimum number of properties allowed.|
-|`AdditionalProperties`|Objects|Defines whether any keys not listed in the `Properties` property may appear as well as the schema to validate any such properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.|
-|`Properties`|Objects|Defines a collection of keys which may appear in the object being validated as well as the schema to validate the value under that key.|
-|`Definitions`|Any|Defines a collection of type definitions that may be referenced throughout this schema.|
-|`PatternProperties`|Objects|Defines criteria which any additional keys must adhere as well as the schema to  validate those properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.|
-|`Dependencies`|Objects|Defines any keys on which other keys depend.  For instance, the JSON Schema Draft-04 document defines that the `exclusiveMaximum` property requires that the `maximum` property be present in the object being validated.|
-|`Enum`|Any|Defines a discrete collection of acceptable values.|
-|`Type`|Any|Defines a type or a collection of simple JSON Schema types acceptable.|
-|`AllOf`|Any|Defines a collection of JSON Schema, all of which acceptable values must pass.|
-|`AnyOf`|Any|Defines a collection of JSON Schema, one or more of which acceptable values must pass.|
-|`OneOf`|Any|Defines a collection of JSON Schema, exactly one of which acceptable values must pass.|
-|`Not`|Any|Defines a JSON Schema for which acceptable values must fail.|
-|`Format`|Strings|Not specifically part of the JSON Schema Draft-04 document, this keyword allows further validation on strings.
-|`ExtraneousDetails`|Any|Stores any properties not explicitly defined in the JSON Schema Draft-04 document to be added to the schema.  There is no validation on these properties.|
+<table>
+<thead>
+<tr>
+	<th align="center">Property</th>
+	<th align="center">Validates</th>
+	<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+	<td align="center"><code>Id</code></td>
+	<td align="center">Any</td>
+	<td align="left">This is a string value which defines an id for this schema.  Value must be a URI.  (It is planned to cache this ID upon creation so that this value can be used with a <code>JsonSchemaReference</code>.)</td>
+</tr>
+<tr>
+	<td align="center"><code>Schema</code></td>
+	<td align="center">Any</td>
+	<td align="left">This will usually be the same value as the <code>Id</code> property, but may be different.  Value must be a URI.  It is used to identify a schema which governs the valid shape of this schema.  If left null, the default to be used is the JSON Schema Draft-04 document.</td>
+</tr>
+<tr>
+	<td align="center"><code>Title</code></td>
+	<td align="center">Any</td>
+	<td align="left">Provides a title for this schema.  This is informational only and does not affect validation.</td>
+</tr>
+<tr>
+	<td align="center"><code>Description</code></td>
+	<td align="center">Any</td>
+	<td align="left">Provides a description for this schema.  This is informational only and does not affect validation.</td>
+</tr>
+<tr>
+	<td align="center"><code>Default</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a default value.  This may be any value.</td>
+</tr>
+<tr>
+	<td align="center"><code>MultipleOf</code></td>
+	<td align="center">Numbers</td>
+	<td align="left">Defines a required divisor for accepted values.</td>
+</tr>
+<tr>
+	<td align="center"><code>Maximum</code></td>
+	<td align="center">Numbers</td>
+	<td align="left">Defines a maximum for accepted values.</td>
+</tr>
+<tr>
+	<td align="center"><code>ExclusiveMaximum</code></td>
+	<td align="center">Numbers</td>
+	<td align="left">Defines whether the value in the <code>Maximum</code> property is acceptable.</td>
+</tr>
+<tr>
+	<td align="center"><code>Minimum</code></td>
+	<td align="center">Numbers</td>
+	<td align="left">Defines a minimum for accepted values.</td>
+</tr>
+<tr>
+	<td align="center"><code>ExclusiveMinimum</code></td>
+	<td align="center">Numbers</td>
+	<td align="left">Defines whether the value in the <code>Minimum</code> property is acceptable.</td>
+</tr>
+<tr>
+	<td align="center"><code>MaxLength</code></td>
+	<td align="center">Strings</td>
+	<td align="left">Defines a maximum number of characters.</td>
+</tr>
+<tr>
+	<td align="center"><code>MinLength</code></td>
+	<td align="center">Strings</td>
+	<td align="left">Defines a minimum number of characters.</td>
+</tr>
+<tr>
+	<td align="center"><code>Pattern</code></td>
+	<td align="center">Strings</td>
+	<td align="left">Defines a regular expression for which acceptable values must pass validation.</td>
+</tr>
+<tr>
+	<td align="center"><code>AdditionalItems</code></td>
+	<td align="center">Arrays</td>
+	<td align="left">Defines whether additional items are allowed in acceptable values.  May be <code>True</code>, <code>False</code>, or a JSON schema.</td>
+</tr>
+<tr>
+	<td align="center"><code>Items</code></td>
+	<td align="center">Arrays</td>
+	<td align="left">Defines a JSON schema or sequence of JSON schemata to validate contained elements.</td>
+</tr>
+<tr>
+	<td align="center"><code>MaxItems</code></td>
+	<td align="center">Arrays</td>
+	<td align="left">Defines a maximum number of elements allowed.</td>
+</tr>
+<tr>
+	<td align="center"><code>MinItems</code></td>
+	<td align="center">Arrays</td>
+	<td align="left">Defines a minimum number of elements allowed.</td>
+</tr>
+<tr>
+	<td align="center"><code>UniqueItems</code></td>
+	<td align="center">Arrays</td>
+	<td align="left">Defines whether each element must be unique.</td>
+</tr>
+<tr>
+	<td align="center"><code>MaxProperties</code></td>
+	<td align="center">Objects</td>
+	<td align="left">Defines a maximum number of properties allowed.</td>
+</tr>
+<tr>
+	<td align="center"><code>MinProperties</code></td>
+	<td align="center">Objects</td>
+	<td align="left">Defines a minimum number of properties allowed.</td>
+</tr>
+<tr>
+	<td align="center"><code>AdditionalProperties</code></td>
+	<td align="center">Objects</td>
+	<td align="left">Defines whether any keys not listed in the <code>Properties</code> property may appear as well as the schema to validate any such properties.  See <em><code>AdditionalProperties</code> and <code>PatternProperties</code></em> below for more information.</td>
+</tr>
+<tr>
+	<td align="center"><code>Properties</code></td>
+	<td align="center">Objects</td>
+	<td align="left">Defines a collection of keys which may appear in the object being validated as well as the schema to validate the value under that key.</td>
+</tr>
+<tr>
+	<td align="center"><code>Definitions</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a collection of type definitions that may be referenced throughout this schema.</td>
+</tr>
+<tr>
+	<td align="center"><code>PatternProperties</code></td>
+	<td align="center">Objects</td>
+	<td align="left">Defines criteria which any additional keys must adhere as well as the schema to  validate those properties.  See <em><code>AdditionalProperties</code> and <code>PatternProperties</code></em> below for more information.</td>
+</tr>
+<tr>
+	<td align="center"><code>Dependencies</code></td>
+	<td align="center">Objects</td>
+	<td align="left">Defines any keys on which other keys depend.  For instance, the JSON Schema Draft-04 document defines that the <code>exclusiveMaximum</code> property requires that the <code>maximum</code> property be present in the object being validated.</td>
+</tr>
+<tr>
+	<td align="center"><code>Enum</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a discrete collection of acceptable values.</td>
+</tr>
+<tr>
+	<td align="center"><code>Type</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a type or a collection of simple JSON Schema types acceptable.</td>
+</tr>
+<tr>
+	<td align="center"><code>AllOf</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a collection of JSON Schema, all of which acceptable values must pass.</td>
+</tr>
+<tr>
+	<td align="center"><code>AnyOf</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a collection of JSON Schema, one or more of which acceptable values must pass.</td>
+</tr>
+<tr>
+	<td align="center"><code>OneOf</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a collection of JSON Schema, exactly one of which acceptable values must pass.</td>
+</tr>
+<tr>
+	<td align="center"><code>Not</code></td>
+	<td align="center">Any</td>
+	<td align="left">Defines a JSON Schema for which acceptable values must fail.</td>
+</tr>
+<tr>
+	<td align="center"><code>Format</code></td>
+	<td align="center">Strings</td>
+	<td align="left">Not specifically part of the JSON Schema Draft-04 document, this keyword allows further validation on strings.</td>
+</tr>
+<tr>
+	<td align="center"><code>ExtraneousDetails</code></td>
+	<td align="center">Any</td>
+	<td align="left">Stores any properties not explicitly defined in the JSON Schema Draft-04 document to be added to the schema.  There is no validation on these properties.</td>
+</tr>
+</tbody>
+</table>
+
 
 > **Note:** You may have noticed there is no `RequiredProperties` property as defined in the JSON Schema Draft-04 document.  This is because Manatee.Json maintains that concept within the `JsonSchemaPropertyDefinition` object.  Serialization of the schema accounts for this and translates accordingly.
 
