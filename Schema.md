@@ -6,19 +6,45 @@ More information about JSON Schema can be found at [json-schema.org](http://json
 
 ####Building JSON Schema
 
-In Manatee.Json, JSON Schema are defined using the various classes which can be found in the `Manatee.Json.Schema` namespace.  The primary object you'll use is `ObjectSchema`.  This object contains the properties you'll need to define the JSON properties your schema will need to validate.  Let's take a look at this object in a bit more detail to understand all of the parts of a JSON Schema.
+In Manatee.Json, JSON Schema are defined using the `JsonSchema` class, which can be found in the `Manatee.Json.Schema` namespace.  This object contains the properties you'll need to validate any JSON object.  Let's take a look at this object in a bit more detail to understand all of the parts of a JSON Schema.
 
-- `Id` - This is a string value which defines an id for this schema.  (It is planned to cache this ID upon creation so that this value can be used with a `JsonSchemaReference`.)  Valid strings are URIs, according to the JSON Schema Draft-04 document.
-- `Schema` - This will usually be the same value as the `Id` property, but may be different.  It is used to identify a schema which governs the valid shape of this schema.  If left null, the default to be used is the JSON Schema Draft-04 document.
-- `Title` - Provides a title for this schema.  This is informational only and does not affect validation.
-- `Description` - Provides a description for this schema.  This is informational only and does not affect validation.
-- `Definitions` - Defines a collection of type definitions that may be referenced throughout this schema.
-- `Properties` - Defines a collection of keys which may appear in the object being validated as well as the schema to validate the value under that key.
-- `AdditionalProperties` - Defines whether any keys not listed in the `Properties` property may appear as well as the schema to validate any such properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.
-- `PatternProperties` - Defines criteria which any additional keys must adhere as well as the schema to  validate those properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.
-- `Dependencies` - Defines any keys on which other keys depend.  For instance, the JSON Schema Draft-04 document defines that the `exclusiveMaximum` property requires that the `maximum` property be present in the object being validated.
+|Property|Validates|Description|
+|:-:|:-:|:-|
+|`Id`|Any|This is a string value which defines an id for this schema.  Value must be a URI.  (It is planned to cache this ID upon creation so that this value can be used with a `JsonSchemaReference`.)
+|`Schema`|Any|This will usually be the same value as the `Id` property, but may be different.  Value must be a URI.  It is used to identify a schema which governs the valid shape of this schema.  If left null, the default to be used is the JSON Schema Draft-04 document.|
+|`Title`|Any|Provides a title for this schema.  This is informational only and does not affect validation.|
+|`Description`|Any|Provides a description for this schema.  This is informational only and does not affect validation.|
+|`Default`|Any|Defines a default value.  This may be any value.|
+|`MultipleOf`|Numbers|Defines a required divisor for accepted values.|
+|`Maximum`|Numbers|Defines a maximum for accepted values.|
+|`ExclusiveMaximum`|Numbers|Defines whether the value in the `Maximum` property is acceptable.|
+|`Minimum`|Numbers|Defines a minimum for accepted values.|
+|`ExclusiveMinimum`|Numbers|Defines whether the value in the `Minimum` property is acceptable.|
+|`MaxLength`|Strings|Defines a maximum number of characters.|
+|`MinLength`|Strings|Defines a minimum number of characters.|
+|`Pattern`|Strings|Defines a regular expression for which acceptable values must pass validation.|
+|`AdditionalItems`|Arrays|Defines whether additional items are allowed in acceptable values.  May be `True`, `False`, or a JSON schema.|
+|`Items`|Arrays|Defines a JSON schema or sequence of JSON schemata to validate contained elements.|
+|`MaxItems`|Arrays|Defines a maximum number of elements allowed.|
+|`MinItems`|Arrays|Defines a minimum number of elements allowed.|
+|`UniqueItems`|Arrays|Defines whether each element must be unique.|
+|`MaxProperties`|Objects|Defines a maximum number of properties allowed.|
+|`MinProperties`|Objects|Defines a minimum number of properties allowed.|
+|`AdditionalProperties`|Objects|Defines whether any keys not listed in the `Properties` property may appear as well as the schema to validate any such properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.|
+|`Properties`|Objects|Defines a collection of keys which may appear in the object being validated as well as the schema to validate the value under that key.|
+|`Definitions`|Any|Defines a collection of type definitions that may be referenced throughout this schema.|
+|`PatternProperties`|Objects|Defines criteria which any additional keys must adhere as well as the schema to  validate those properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.|
+|`Dependencies`|Objects|Defines any keys on which other keys depend.  For instance, the JSON Schema Draft-04 document defines that the `exclusiveMaximum` property requires that the `maximum` property be present in the object being validated.|
+|`Enum`|Any|Defines a discrete collection of acceptable values.|
+|`Type`|Any|Defines a type or a collection of simple JSON Schema types acceptable.|
+|`AllOf`|Any|Defines a collection of JSON Schema, all of which acceptable values must pass.|
+|`AnyOf`|Any|Defines a collection of JSON Schema, one or more of which acceptable values must pass.|
+|`OneOf`|Any|Defines a collection of JSON Schema, exactly one of which acceptable values must pass.|
+|`Not`|Any|Defines a JSON Schema for which acceptable values must fail.|
+|`Format`|Strings|Not specifically part of the JSON Schema Draft-04 document, this keyword allows further validation on strings.
+|`ExtraneousDetails`|Any|Stores any properties not explicitly defined in the JSON Schema Draft-04 document to be added to the schema.  There is no validation on these properties.|
 
-> **Note:** You may have noticed there is no `RequiredProperties` property.  This is because this implementation has moved that concept into the `JsonSchemaPropertyDefinition` object.  Serialization of the schema accounts for this and translates accordingly.
+> **Note:** You may have noticed there is no `RequiredProperties` property as defined in the JSON Schema Draft-04 document.  This is because Manatee.Json maintains that concept within the `JsonSchemaPropertyDefinition` object.  Serialization of the schema accounts for this and translates accordingly.
 
 #####Type Definitions
 
@@ -28,7 +54,9 @@ To reference a type definition from within the JSON Schema document, the relativ
 
     #/definitions/[type name]
 
-Ideally all type definitions will be contained in the root schema object's `Definitions` collection.  References to type definitions can even be made from other type definitions.
+Ideally all type definitions will be contained in the root schema object's `Definitions` collection, however they could appear in non-schema-standard properties (These will appear in the `ExtraneousDetails` collection on the `JsonSchema` object.).  References to type definitions can even be made from other type definitions.
+
+See the *References* section below for more information on references.
 
 #####Properties
 
@@ -40,7 +68,7 @@ Let's start with an example.  Suppose we have a schema which defines a single pr
 
 which is declared in Manatee.Json by
 
-    var schema = new ObjectSchema
+    var schema = new JsonSchema
         {
             Properties = new JsonSchemaPropertyDefinitionCollection
                 {
@@ -61,59 +89,41 @@ The schema will validate all of them as compliant because it has no type restric
 
 which is declared in Manatee.Json by
 
-    var schema = new ObjectSchema
+    var schema = new JsonSchema
         {
             Properties = new JsonSchemaPropertyDefinitionCollection
                 {
                     new JsonSchemaPropertyDefinition("myProperty")
 						{
-                            Type = new StringSchema(),
+                            Type = new JsonSchema {Type = JsonSchemaTypeDefinition.String},
                         }
                 }
         }
 
-Now, only the JSON object with a value of `"some string"` will pass validation; the others will fail.
-
-There are other built-in schema types which correspond with the other basic types as well as a few JSON Schema keywords.  Here is the list:
-
-- Basic types
-    - `ArraySchema` - Indicates that the property value must be a JSON Array.  The schema may also define:
-        - Limits on the number of items contained in the array,
-        - The type(s) of values contained in the array,
-        - Whether the items should be unique within the context of the array.
-    - `BooleanSchema` - Indicates that the property value must be a JSON Boolean.
-    - `IntegerSchema` - Indicates that the property value must be a JSON Number *and* must be an integer.  The schema may also define:
-        - Upper and lower bounds of acceptable values,
-        - Whether those bounds are inclusive or exclusive.
-    - `NullSchema` - Indicates that the property value must be the JSON Null.
-    - `NumberSchema` - Indicates that the property value must be a JSON Number.  The schema may also define:
-        - Upper and lower bounds of acceptable values,
-        - Whether those bounds are inclusive or exclusive.
-    - `ObjectSchema` - Indicates that the property value must be a JSON Object.  The schema may also define the properties listed at the top of this section.
-    - `StringSchema` - Indicates that the property value must be a JSON String.  The schema may also define:
-        - Limits on the length of the string,
-        - The format of the string, such as `regex` or `uri`,
-        - A custom Regular Expression which the value must match.
-- Other types
-    - `AllOfSchema` - Indicates that the property value must conform to all of the schema types defined within.
-    - `AnyOfSchema` - Indicates that the property value must conform to at least one of the schema types defined within.
-    - `OneOfSchema` - Indicates that the property value must conform to exactly one of the schema types defined within.
-    - `NotSchema` - Indicates that the property value must not conform to any of the schema types defined within.
-    - `EnumSchema` - Indicates that the property value must be one of the explicit values contained within.  Valid values are strings.  `JsonSchemaTypeDefinition` has the static method `CreateEnumValue()` which can aid in creating values for `EnumSchema`
-
-Again, these types can also be refined and saved under a new name in the type definitions collection and referenced elsewhere, though this is not required.  Let's take a look at how this is done.
+Now, the JSON object with a value of `false` will pass validation; the others will pass.  (The ones missing the property pass because it's not listed as required.)
 
 #####`AdditionalProperties` and `PatternProperties`
 
 According to the JSON Schema documentation, these two properties have a somewhat unique interaction.  In short, the rules governing the validation of these properties are as follows:
 
+- `PatternProperties` defines a collection of Regular Expression/JSON Schema pairs.  If a property name in an object matches a Regular Expression, it must also pass the defined JSON Schema.
 - `AdditionalProperties` may be true, false, or a valid schema.  This is implemented via two static fields on the `AdditionalProperties` type (`True` and `False`) and a general constructor which allows the injection of an `IJsonSchema` implementation.
-- If `AdditionalProperties` is true, all additional key/value pairs in the object being validated are accepted.
-- If `AdditionalProperties` is a valid schema, that schema is used to validate all key/value pairs not identified by the `Properties` property.
-- If `AdditionalProperties` is false, `PatternProperties` is used.
-- `PatternProperties` defines a set of regular expressions and corresponding schema for any property which matches it.  For instance, if `PatternProperties` contains an entry of `"[a-f]":"string"` then any key which is not defined in `Properties` and matches the regular expression `[a-f]` (contains any letter inclusively between 'a' and 'f'), then the value must be a string.
 
-Given the above rules, it must be understood that `PatternProperties` will **not** be evaluated if `AdditionalProperties` is not false.  This will need to be set explicitly.
+Now here's the tricky part.  The behavior of these properties depends on the value of `AdditionalProperties`.
+
+- If `AdditionalProperties` is true
+	- The properties listed in `Properties` are evaluated per normal.
+	- `PatternProperties` applies to all properties, even those in `Properties`.
+- If `AdditionalProperties` is a valid schema
+	- The properties listed in `Properties` are evaluated per normal.
+	- `PatternProperties` applies to all properties, even those in `Properties`.
+	- The `AdditionalProperties` schema is used to validate all properties not handled by `Properties` or `PatternProperties`.
+- If `AdditionalProperties` is false
+	- The properties listed in `Properties` are evaluated per normal.
+	- `PatternProperties` applies only to properties not defined in `Properties`.
+	- No other properties are allowed.
+
+The default value for `AdditionalProperties` is the empty schema, which validates all additional properties (like `True`).
 
 #####References
 
@@ -144,15 +154,19 @@ or by defining the type and creating a reference to it:
         }
     }
 
-As you can see, the reference is defined by an object which has a single key/value pair.  The key is `"$ref"` and the value is the path to the definition relative to the root of the schema.  The value may also be a URI where the schema can be downloaded, such as [`http://json-schema.org/geo`](http://json-schema.org/geo).  Now that you understand how type definitions and references work, let's take a look at the above schema declared with Manatee.Json.
+As you can see, the reference is defined by an object with a special key: `"$ref"`.  The value is the path to the definition relative to the root of the schema.  The value may also be a URI where the schema can be downloaded, such as [`http://json-schema.org/geo`](http://json-schema.org/geo).  Now that you understand how type definitions and references work, let's take a look at the above schema declared with Manatee.Json.
 
-    var schema = new ObjectSchema
+    var schema = new JsonSchema
         {
             Definitions = new JsonSchemaTypeDefinitionCollection
                 {
                     new JsonSchemaTypeDefinition("stringWithMinLenth10")
                         {
-                            Definition = new StringSchema {MinLength = 10}
+                            Definition = new JsonSchema
+								{
+									Type = JsonSchemaTypeDefinition.String},
+									MinLength = 10
+								}
                         }
                 },
             Properties = new JsonSchemaPropertyDefinitionCollection
@@ -180,17 +194,111 @@ As a final note on properties, let's take a look at how the latest version of JS
 
 The schema object has a property which declares which properties are required.  However, in Manatee.Json, it is the property itself which declares whether it is required:
 
-    var schema = new ObjectSchema
+    var schema = new JsonSchema
         {
             Properties = new JsonSchemaPropertyDefinitionCollection
                 {
                     new JsonSchemaPropertyDefinition("myProperty")
                         {
-                            Type = new StringSchema {MinLength = 10},
+                            Type = new JsonSchema
+								{
+									Type = JsonSchemaTypeDefinition.String,
+									MinLength = 10
+								}
                             IsRequired = true
                         }
                 }
         }
+
+#####One Schema to Rule Them All
+
+It may be appropriate for a schema to accept multiple kinds of data.  For instance, if you're reading from an API, and your DTOs (Data Transfer Objects) can sometimes be represented as the full object and sometimes by only a string (like an ID), it's useful to have a schema for that object that can validate both cases.
+
+Let's consider the following DTO:
+
+	public class SampleDto
+	{
+		public string Id { get; set; }
+		public double Score { get; set; }
+		public string Username { get; set; }
+	}
+
+A schema could be defined that could accept the complete object
+
+	{
+		"Id" : "b5e72f0a-cf1b-4732-bb83-3bb756c77ee1",
+		"Score" : 9.5,
+		"Username" : "gregsdennis"
+	}
+
+or simply a string (interpreted to be the ID)
+
+	"b5e72f0a-cf1b-4732-bb83-3bb756c77ee1"
+
+Such a schema could look like
+
+	{
+		"type" : ["object","string"],
+		"properties" : {
+			"Id" : {
+				"type" : "string",
+				"pattern" : "^[a-fA-F0-9]{8}-([a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+			},
+			"Score" : {
+				"type" : "number",
+				"minimum" : 0
+			}
+			"Username" : { "type" : "string" }
+		},
+		"pattern" : "^[a-fA-F0-9]{8}-([a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+	}
+
+This schema defines:
+
+	- that the JSON could be a string or an object
+	- that, if an object, it should have properties
+		- `Id` as a string matching a GUID RegEx
+		- `Score` as a number greater than or equal to 0
+		- `Username` as any string
+	- that, if a string, it should match a GUID RegEx
+
+This would be built in Manatee.Json as
+
+	var guidPattern = "^[a-fA-F0-9]{8}-([a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$";
+	var schema = new JsonSchema
+		{
+            Type = new MultiSchemaTypeDefinition(JsonSchemaTypeDefinition.String,
+												 JsonSchemaTypeDefinition.Object),
+            Properties = new JsonSchemaPropertyDefinitionCollection
+                {
+                    new JsonSchemaPropertyDefinition("Id")
+                        {
+							Type = new JsonSchema
+								{
+									Type = JsonSchemaTypeDefinition.String,
+									Pattern = guidPattern
+								}
+                        },
+                    new JsonSchemaPropertyDefinition("Score")
+                        {
+                            Type = new JsonSchema
+								{
+									Type = JsonSchemaTypeDefinition.Number,
+									Minimum = 0
+								}
+                        },
+                    new JsonSchemaPropertyDefinition("Username")
+                        {
+                            Type = new JsonSchema
+								{
+									Type = JsonSchemaTypeDefinition.String
+								}
+                        },
+                },
+			Pattern = guidPattern
+		}
+
+The key here to remember is that `Properties` only validates when the JSON is an object, and `Pattern` only validates when the JSON is a string.  Otherwise, these are ignored.  The `Type` property ensures that it fails for anything except strings or objects.
 
 That covers all of the basics for defining and building schema directly.  As expected, schema can also be downloaded and deserialized.  This will be covered in the *Schema Serialization* section below.
 
@@ -220,6 +328,7 @@ It is this method which we will use to validate incoming JSON values.  Let's beg
     {"myProperty":false}
     {"myProperty":"some string"}
     {"otherProperty":35.4}
+	"nonObject"
 
 To validate these, all we have to do is pass these into our schema's `Validate()` method.
 
@@ -228,47 +337,45 @@ To validate these, all we have to do is pass these into our schema's `Validate()
     var booleanJson = new JsonObject {{"myProperty", false}};
     var stringJson = new JsonObject {{"myProperty", "some string"}};
     var numberJson = new JsonObject {{"otherProperty", 35.4}};
+	var nonObject = (JsonValue)"nonObject";
 
     var emptyResults = schema.Validate(emptyJson);
     var booleanResults = schema.Validate(booleanJson);
     var stringResults = schema.Validate(stringJson);
     var numberResults = schema.Validate(numberJson);
+	var nonObjectResults = schame.Validate(nonObject);
 
-> **Note:** You may have noticed that the second parameter is not used.  This parameter is used internally for validating subschema and resolving references and should not be used explicitly.
+> **IMPORTANT:** You may have noticed that the second parameter is not used.  This parameter is used internally for validating subschema and resolving references and should not be used explicitly.
 
 The various results objects are of type `SchemaValidationResults`, which has two properties:
 
 - IsValid - Indicates if the tested JSON value is valid,
-- Errors - A collection of errors found while validating.  Each error lists the property name (for ObjectSchema) that had an issue and a message which describes what the issue was.
-
->**Note:** All of the schema types report what was *incorrect*.  This means that the if the `NotSchema` fails validation, it will report those subschema which failed validation.  This may be counterintuitive at first since this particular schema object only passes validation when *all* of its subschema fail.
+- Errors - A collection of errors found while validating.  Each error lists a JSONPath to the problem element and a message which describes the issue.
 
 In the above example, the following would be reported:
 
 - `emptyJson` and `numberJson` failed because `"myProperty"` was not found.
 - `booleanJson` failed because `"myProperty"` is of the wrong type.
 - `stringJson` passed validation.
+- `nonObject` also passed validation because `properties` and `required` ignore non-object JSON.
 
 ####Schema Serialization
 
 Of what use would JSON Schema objects be to a developer if they were not serializable to and from JSON?  Not a whole lot.  Therefore, Manatee.Json's schema objects are designed to be completely serializable to and from `JsonObject`s (and subsequently to and from strings).
 
-Between serialization and deserialization, the former is arguably the simplest, although neither is a very strenuous task.  Serialization is as simple as calling the schema's `ToJson()` method.  This will yield a `JsonObject` (wrapped in a `JsonValue`), which represents the schema.
-
     var schema = GetSchema();
     var json = schema.ToJson(null);
 
-This can also be done through a `JsonSerializer` instance.  The serializer will yield the same results.
+This can also be done through a `JsonSerializer` instance, of course.  The serializer will yield the same results.
 
 > **Note:** The `null` passed into the `ToJson()` method indicates that a serializer instance is not required to serialize the schema classes.
 
-For deserialization, you will need a `JsonSerializer` instance.  Simply pass the JSON data into the serializer's `Deserialize<T>()` method and use `IJsonSchema` as the type.
+For deserialization, you will need to go through the `JsonSchemaFactory.FromJson()` static method.  Simply pass your JSON in, and you get the appropriate JSON schema out.
 
     var json = GetSchemaJson();
-    var serializer = new JsonSerializer();
-    var schema = serializer.Deserialize<IJsonSchema>(json);
+    var schema = JsonSchemaFactory.FromJson(json);
 
-Because deserialization is so simple, you may prefer to use this method to generate your schema.  Let's look at how to build our example from before using deserialization.
+Because it's so simple, you may prefer to use deserialization combined with JSON object construction to generate your schema.
 
     var json = new JsonObject
 		{
@@ -287,21 +394,23 @@ Because deserialization is so simple, you may prefer to use this method to gener
     var serializer = new JsonSerializer();
     var schema = serializer.Deserialize<IJsonSchema>(json);
 
-This is also useful when your schema is defined at a URI.  Simply download the content, parse it, and run it through the deserializer.
+As you can see, the schema definition is easy to read.  The downside to this approach is that you don't get the compile-time checking of the `JsonSchema` class.
+
+This is also useful when your schema is defined at a URI.  Simply download the content, parse it, and run it through the schema factory.
 
     var json = JsonValue.Parse(new WebClient().DownloadString("http://json-schema.org/geo"));
-    var serializer = new JsonSerializer();
-    var schema = serializer.Deserialize<IJsonSchema>(json);
+    var schema = JsonSchemaFactory.FromJson(json);
 
 ####Schema Generation
 
-The static class JsonSchemaFactory contains several methods which can aid in the generation of schema objects.
+>**NOTE** With the recent 5.0.0 refactor of the schema implementation, this functionality have not been rewritten yet and will immediately throw a `NotImplementedException`.  Support for these methods is still planned, however.
 
-- `FromJson(JsonValue json)` - This method will take in any valid `JsonValue` representation of a schema and output an appropriate `IJsonSchema` implementation.  (This is actually used by the serializer and may be preferred depending upon your application's architecture.)
-- `FromTypeBeta<T>()` and `FromTypeBeta(Type type)` - These two methods will use Reflection to determine the properties of a type and generate a schema.  As the name indicates, this functionality is still in beta and may produce undesired results.  Please use with care.
+The static class `JsonSchemaFactory` can also generate schema from types.
+
+- `FromType<T>()` and `FromType(Type type)` - 
+
+Please use this functionality with care: the output may not be quite what you're expecting.  For instance, `Dictionary<K,V>` will be evaluated as a collection of `KeyValuePair<K,V>`s rather than an object, even if `K` is a string.  (I'm working on it.)
 
 ###Final Notes
 
-Manatee.Json's schema implementation has been designed using the latest draft of JSON Schema: Draft-04.  This is a self-validating schema which serves as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, the Draft-04 schema has been created for you as a static property of the `JsonSchema` class.
-
-Also available is an empty schema which can be used to declare that a property may be of any type.  However, this is the default when creating a new instance of `JsonSchemaPropertyDefinition`, so you will not likely need this property often.
+Manatee.Json's schema implementation has been designed using the latest draft of JSON Schema: Draft-04.  This is a self-validating schema which serves as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, the Draft-04 schema and the empty schema have been created for you as static properties of the `JsonSchema` class.
