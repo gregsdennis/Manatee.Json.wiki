@@ -1,0 +1,35 @@
+|Property|Validates|Description|
+|:-:|:-:|:-|
+|`Id`|Any|This is a string value which defines an id for this schema.  Value must be a URI.  (It is planned to cache this ID upon creation so that this value can be used with a `JsonSchemaReference`.)
+|`Schema`|Any|This will usually be the same value as the `Id` property, but may be different.  Value must be a URI.  It is used to identify a schema which governs the valid shape of this schema.  If left null, the default to be used is the JSON Schema Draft-04 document.|
+|`Title`|Any|Provides a title for this schema.  This is informational only and does not affect validation.|
+|`Description`|Any|Provides a description for this schema.  This is informational only and does not affect validation.|
+|`Default`|Any|Defines a default value.  This may be any value.|
+|`MultipleOf`|Numbers|Defines a required divisor for accepted values.|
+|`Maximum`|Numbers|Defines a maximum for accepted values.|
+|`ExclusiveMaximum`|Numbers|Defines whether the value in the `Maximum` property is acceptable.|
+|`Minimum`|Numbers|Defines a minimum for accepted values.|
+|`ExclusiveMinimum`|Numbers|Defines whether the value in the `Minimum` property is acceptable.|
+|`MaxLength`|Strings|Defines a maximum number of characters.|
+|`MinLength`|Strings|Defines a minimum number of characters.|
+|`Pattern`|Strings|Defines a regular expression for which acceptable values must pass validation.|
+|`AdditionalItems`|Arrays|Defines whether additional items are allowed in acceptable values.  May be `True`, `False`, or a JSON schema.|
+|`Items`|Arrays|Defines a JSON schema or sequence of JSON schemata to validate contained elements.|
+|`MaxItems`|Arrays|Defines a maximum number of elements allowed.|
+|`MinItems`|Arrays|Defines a minimum number of elements allowed.|
+|`UniqueItems`|Arrays|Defines whether each element must be unique.|
+|`MaxProperties`|Objects|Defines a maximum number of properties allowed.|
+|`MinProperties`|Objects|Defines a minimum number of properties allowed.|
+|`AdditionalProperties`|Objects|Defines whether any keys not listed in the `Properties` property may appear as well as the schema to validate any such properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.|
+|`Properties`|Objects|Defines a collection of keys which may appear in the object being validated as well as the schema to validate the value under that key.|
+|`Definitions`|Any|Defines a collection of type definitions that may be referenced throughout this schema.|
+|`PatternProperties`|Objects|Defines criteria which any additional keys must adhere as well as the schema to  validate those properties.  See *`AdditionalProperties` and `PatternProperties`* below for more information.|
+|`Dependencies`|Objects|Defines any keys on which other keys depend.  For instance, the JSON Schema Draft-04 document defines that the `exclusiveMaximum` property requires that the `maximum` property be present in the object being validated.|
+|`Enum`|Any|Defines a discrete collection of acceptable values.|
+|`Type`|Any|Defines a type or a collection of simple JSON Schema types acceptable.|
+|`AllOf`|Any|Defines a collection of JSON Schema, all of which acceptable values must pass.|
+|`AnyOf`|Any|Defines a collection of JSON Schema, one or more of which acceptable values must pass.|
+|`OneOf`|Any|Defines a collection of JSON Schema, exactly one of which acceptable values must pass.|
+|`Not`|Any|Defines a JSON Schema for which acceptable values must fail.|
+|`Format`|Strings|Not specifically part of the JSON Schema Draft-04 document, this keyword allows further validation on strings.
+|`ExtraneousDetails`|Any|Stores any properties not explicitly defined in the JSON Schema Draft-04 document to be added to the schema.  There is no validation on these properties.|

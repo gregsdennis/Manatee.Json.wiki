@@ -543,6 +543,16 @@ This is also useful when your schema is defined at a URI.  Simply download the c
     var json = JsonValue.Parse(new WebClient().DownloadString("http://json-schema.org/geo"));
     var schema = JsonSchemaFactory.FromJson(json);
 
+Somewhat related to schema serialization is the ability to download schema directly.  When you need to do this, it is suggested that you use the `JsonSchemaRegistry.Get()` static method.  Just pass in a URI, and it will download and deserialize the schema automatically.  The benefit to using this method is that the class will also cache the schema for future use.  If there are any references to that URI, it will simply return this schema rather than downloading and deserializing again. 
+
+This static class also exposes additional methods which allow you to manage the cache of schemata.
+
+- `Register(JsonSchema)` - Adds the schema to the cache.
+- `Unregister(JsonSchema)` - Removes the schema from the cache.
+- `Unregister(string)` - Removes a schema registered to the specified URI from the cache.
+
+>**NOTE** To register a schema, it must have a valid `id`.
+
 ####Schema Generation
 
 >**NOTE** With the recent 5.0.0 refactor of the schema implementation, this functionality have not been rewritten yet and will immediately throw a `NotImplementedException`.  Support for these methods is still planned, however.
