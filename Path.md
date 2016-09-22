@@ -53,18 +53,18 @@ To represent JSONPaths, Manatee.Json exposes the `JsonPath` object.  To create a
 - `Length()` - Adds `.length`.
 - `Wildcard()` - Adds `.*`.
 - `Array()` - Adds `[*]`
-- `Array(params int[])` - Adds `[]` with a list of indices to return.
-- `ArraySlice(int?, int?, int?)` - Adds `[]` with values for an array slice.  Each of the parameters defaults to `null`.
+- `Array(params Slice[])` - Adds `[]` with a list of indices and slices to return.
 - `Array(Expression<Func<JsonArray, int>>)` - Adds `[()]` with a function which takes a `JsonArray` and returns an `int`.
 - `Array(Expression<Func<JsonValue, bool>>)` - Adds `[?()]` with a function which takes a `JsonValue` and returns a `bool`.
 - `Search()` - Adds `..*`.
 - `Search(string)` - Adds a `..` operator and a key.
 - `SearchLength()` - Adds `..length`.
 - `SearchArray()` - Adds `..[*]`
-- `SearchArray(params int[])` - Adds `..[]` with a list of indices to return.
-- `SearchArraySlice(int?, int?, int?)` - Adds `..[]` with values for an array slice.  Each of the parameters defaults to `null`.
+- `SearchArray(params Slice[])` - Adds `..[]` with a list of indices and slices to return.
 - `SearchArray(Expression<Func<JsonArray, int>>)` - Adds `..[()]` with a function which takes a `JsonArray` and returns an `int`.
 - `SearchArray(Expression<Func<JsonValue, bool>>)` - Adds `..[?()]` with a function which takes a `JsonValue` and returns a `bool`.
+
+> **TIP** There is an implicit conversion from `int` to `Slice` so that you can pass just individual indexes into the `Array(params Slice[])` and `SearchArray(params Slice[])` methods.  This means that individual indexes mixed with slices are supported.  For example `JsonPathWith.Array(1, new Slice(3, 5)` will construct the path `$[1,3:5]`.
 
 You may have noticed that a few of these take Linq Expressions as their argument.  This is to facilitate easy creation of JSONPath expression arguments in a way familiar to .Net developers.  Two static classes have been created to aid in the creation of these expressions.  One that contains extension methods for `JsonValue` and `JsonArray`, and another which contains non-extension static versions of the same methods.  The reasoning for having two classes will be explained shortly.  For now let's have a look at the extension methods in `PathExpressionExtensions`.
 
@@ -78,7 +78,7 @@ You may have noticed that a few of these take Linq Expressions as their argument
 - `IndexOf(JsonValue)` - If the value is an array, returns the index of the indicated value if it is found; otherwise -1.
 	- This can be useful when attempting to ascertain whether an array contains a specific value:  `.IndexOf() != -1` can be used like a `Contains()`.
 
-> **Note:** All of these extension methods can be considered `null`-proof.  That is, they will handle the case where they are called on a `null` object without throwing an exception.
+> **NOTE** All of these extension methods can be considered `null`-proof.  That is, they will handle the case where they are called on a `null` object without throwing an exception.
 
 The above methods allow you to build paths on the value passed into the expression (either a JsonValue or JsonArray).  If you'd like to build a path on the root object within an expression, use the `JsonPathRoot` static class to start the path.  (These non-extension methods are specifically purposed for referencing the root.  This is why they're segregated into a separate class.)
 
@@ -99,11 +99,11 @@ Below is the Manatee.Json implementations of the examples presented on Mr. Goess
 - `$..book[(@.length-1)]`
 	- `JsonPathWith.Search("book").Array(a => a.Length() - 1)`
 - `$..book[-1:]`
-	- `JsonPathWith.Search("book").ArraySlice(-1)`
+	- `JsonPathWith.Search("book").Array(new Slice(-1, null))`
 - `$..book[0,1]`
 	- `JsonPathWith.Search("book").Array(0, 1)`
 - `$..book[:2]`
-	- `JsonPathWith.Search("book").ArraySlice(null, 2)`
+	- `JsonPathWith.Search("book").Array(new Slice(null, 2))`
 - `$..book[?(@.isbn)]`
 	- `JsonPathWith.Search("book").Array(v => v.HasProperty("isbn"))`
 - `$..book[?(@.price<10)]`
@@ -134,10 +134,12 @@ As the field updates, the path evaluation will change accordingly.
 
 #####Parsing
 
-Parsing string representations of JSONPaths is quite simple.  The `JsonPath` class exposes a `Parse(string)` method.  If there is a problem with the string which is passed, it will throw a `JsonPathSyntaxException` which contains the path up to the point at which the error was found.
+Parsing string representations of JSONPaths is quite simple.  The `JsonPath` class exposes a `Parse(string)` method.  If there is a problem with the string which is passed, it will throw a `JsonPathSyntaxException` which contains the portion of the path which was successfully parsed.
 
 The return is the `JsonPath` instance.  It's really that simple.  The benefit of building the path with the extension methods is that you're pretty much guaranteed that the path will be valid if it compiles.
 
 #####Working with `JsonPath`
 
 Evaluating JSONPaths is easy.  The `JsonPath` class exposes the `Evaluate(JsonValue)` method.  This method will return a `JsonArray` containing all matches (or empty if there were none).
+
+>**NOTE** The return deviates slightly from Mr. Groessner's implementation in that an empty array is returned when there are no matches, as opposed to a `false` value.
