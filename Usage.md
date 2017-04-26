@@ -1,4 +1,4 @@
-####USAGE
+#### USAGE
 
 JSON constructs can be created directly through the use of the implicit cast operators:
 
@@ -50,11 +50,11 @@ As you can see, creating these constructs is quite easy and very readable.  As i
 
 Furthermore, feeding this output back into the `JsonObject` constructor yields the original structure (although using new instances).
 
-####OUTPUT FORMATTING
+#### OUTPUT FORMATTING
 
 There are two methods that create output:  `ToString()`, which simply outputs the most concise JSON (single line, no white spacing), and `GetIndentedString()`, which outputs a multiline, indented string.
 
-####ERROR HANDLING
+#### ERROR HANDLING
 
 While parsing JSON data (through either the `JsonObject` constructor or `JsonValue.Parse()`), errors may occur.  These errors will be reported by throwing a `JsonSyntaxException`.  This exception exposes a Path property which contains a path to the error in [JSONPath syntax](/gregsdennis/manatee.json/wiki/Path/).  The messaging has been designed to direct the user directly to the error.
 
@@ -70,3 +70,24 @@ Here are a few examples:
 As shown, the error message will give information as to what went wrong and where the error occurred.  The location is given in [JSONPath](http://goessner.net/articles/JsonPath/) notation.  In the last example, the key could not be determined from the input, so it gave the last-recognized key.
 
 `JsonValue.Parse()` will fail quickly at the first error.
+
+#### EQUALITY COMPARISONS
+
+The equality operators (`==` and `!=`) have been overloaded and the `Equals()` method has been overridden to consider `JsonValue.Null` and `null` to be equal.  This was done to:
+
+- Support the JSON construction described above.  Please see [issue #56](https://github.com/gregsdennis/Manatee.Json/issues/56) for my reasoning behind this.
+- Unify .Net-null and JSON-null.  I feel this increases usability.
+
+However, it may result in some unintuitive behavior during comparisons.  For instance:
+
+    JsonValue.Null == null					// true
+
+and
+
+	string value = null;
+	JsonValue json = value;
+	var assignmentTest = json == null;		// true
+
+If you really want to check for a .Net-null, you can still use the `object.Equals(a,b)` method:
+
+	var trueNullCheck = Equals(json, null);	// false
