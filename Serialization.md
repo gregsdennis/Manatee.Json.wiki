@@ -1,4 +1,4 @@
-###SERIALIZATION
+### SERIALIZATION
 
 The primary objective of every other JSON library that I have found is serialization; that is, converting an object into a JSON-formatted string.  The problem with existing implementations is that they gloss over the part about building the JSON structure, which hides the actual structure from the library consumer.  To contrast this behavior, Manatee.Json neatly defines and exposes the underlying structure to the consumer.  The main benefit of this approach is that the consumer can browse and even edit the JSON structure before serializing it to a string or deserializing it into an explicit object.
 
@@ -19,7 +19,7 @@ The process of serializing an object checks for certain cases.  These cases are 
 
 Furthermore, to reduce the size of the serialized data, any object whose value is the default for its type will be serialized to `JsonValue.Null`.  By default, the serializer will omit these values from the output structure.
 
-####Maintaining References
+#### Maintaining References
 
 Object references will be tracked by the serializer.  This is performed by an object cache that tracks every object that is serialized through a single call to the serializer.  This means that if the same object is referenced by multiple properties in the hierarchy, a reference marker (GUID) is created for those properties in the JSON representation, and the original object will receive a define marker with the same GUID.
 
@@ -68,7 +68,7 @@ the resulting JSON would look like this:
 
 When the serializer encounters the reference key, it knows to look up that GUID and insert the corresponding object.
 
-####IJsonSerializable
+#### IJsonSerializable
 
 This interface has been created to allow objects to define their own serialization requirements.  In this way, non-public members may be serialized and deserialized.  These requirements will be respected when the object is serialized as a member of another object.  The interface exposes two methods:
 
@@ -81,7 +81,7 @@ At minimum, the `FromJson()` method should correctly deserialize the output from
 
 >**NOTE** The serializer cannot prevent default values from appearing in the JSON structure when these methods are used.
 
-####JsonSerializationTypeRegistry
+#### JsonSerializationTypeRegistry
 
 This static class has been implemented as a work-around for those objects which are not controlled by the client and will not be auto-serialized properly or as desired.  Many explicit types, such as `DateTime`, and generic types, such as `Nullable<T>`, are examples of these.
 
@@ -138,7 +138,7 @@ To unregister a type, simply call `RegisterType<T>()` and pass nulls for both me
 
 This approach can be likened to implementing `IJsonSerializable` on third-party types.  The ideal solution would be to create one or more static classes which contain these conversion methods, then make a single call to a static method to register them all.  Once registered, they remain in memory throughout the life of the application or until they are unregistered.
 
-####Auto-serialization
+#### Auto-serialization
 
 The serializer can automatically serialize most types.  There are some notes to consider, however:
 
@@ -151,13 +151,13 @@ The serializer can automatically serialize most types.  There are some notes to 
 
 Any type that does not implement `IJsonSerializable` and cannot be properly auto-serialized will need to be registered, or else it will be ignored by the serializer.
 
-####Type Serialization
+#### Type Serialization
 
 In addition to serializing objects, the serializer can also serialize the public static properties of types.  To do this, simply call the `SerializeType<T>()` method with the desired type.
 
 No type information is encoded in the JSON structure for type serializations.  It remains the responsibility of the client to track the various JSON structures that are created to know which types they represent.
 
-####Deserialization
+#### Deserialization
 
 To deserialize an object, call the `Deserialize<T>()` method with the appropriate type argument and pass in the JSON representation of the object.  The deserializer will parse out which properties are set.
 
@@ -165,7 +165,7 @@ To deserialize a type, call the `DeserializeType<T>()` method with the appropria
  
 If the JSON structure contains keys that are not properties of the object or type, the associated values are ignored by default.  Any properties which are not explicitly set in the JSON structure will remain the default value for the type of that property.
 
-####Deserialization of abstract class and interface types
+#### Deserialization of abstract class and interface types
 
 The serializer has the ability to automatically deserialize abstract class and interface types.  There are two mechanisms through which this is performed.
 
@@ -196,7 +196,7 @@ The other mechanism, type generation, should only be used when a compile-time so
 
 The generated types are, for all intents and purposes, dummy classes.
 
-####Object Resolution
+#### Object Resolution
 
 The serializer must (obviously) create instances of objects in order to deserialize to them.  This is achieved via a configurable resolver.
 
@@ -233,7 +233,7 @@ This can then be set in the serializer options (see below):
 
 	serializer.Options.Resolver = new ResolverDecorator(serializer.Options.Resolver);
 
-####Serialization Options
+#### Serialization Options
 
 The `JsonSerializerOptions` object represents a series of options available for the serializer.  Each serializer instance may have its own options.  There is also a static default options object.  The options for the serializer are as follows:
 

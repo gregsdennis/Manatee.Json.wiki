@@ -1,4 +1,4 @@
-####ARCHITECTURE
+#### ARCHITECTURE
 
 The structure of JSON is quite simple.  You can read about the language on [json.org](http://json.org).
 

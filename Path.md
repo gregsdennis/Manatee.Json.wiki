@@ -1,10 +1,10 @@
-####JSON Paths
+#### JSON Paths
 
-#####History
+##### History
 
 The concept of JSONPath is widely credited to Stefan Goessner.  His [blog post](E:\Projects\Manatee.Json.Wiki) describes it as a parallel to XPath but for JSON instead of XML.  In short, the syntax allows one to query a JSON object for one or more values.  While this page covers the basics of JSONPath, reading the blog post is still worthwhile.
 
-#####Concept
+##### Concept
 
 As with any programming language, JsonPath is constructed using a series of operators and values.  These work together to describe which values are returned and which are filtered out.  Below is a list of the operators.
 
@@ -31,7 +31,7 @@ The results returned from evaluating a path is a JSON array containing the match
 
 > **Note:** Although Mr. Goessner's post states that `false` should be returned for an empty result set, he does allow for an empty array to be optionally returned.  Manatee.Json takes this approach since client code will be simpler when a single returne type is always expected.
 
-#####JavaScript Expression support in JsonPath
+##### JavaScript Expression support in JsonPath
 
 The `()` and `?()` operators require an expression to be entered.
 
@@ -43,7 +43,7 @@ Inside a search expression, the array or current value may be referenced using t
 
 > **Note:**  Since the `()` operator does not iterate through the array, the target of the `@` operator is the array itself rather than an item contained within it.
 
-#####Building a JSONPath with Manatee.Json
+##### Building a JSONPath with Manatee.Json
 
 To represent JSONPaths, Manatee.Json exposes the `JsonPath` object.  To create a `JsonPath` object, the `JsonPathWith` static class has been provided.  This class has static and extension methods which can be used to create any sort of path desired.  Below is a listing of the available methods.  All of these methods are available as extension methods as well, which allows them to be chained together.
 
@@ -82,7 +82,7 @@ You may have noticed that a few of these take Linq Expressions as their argument
 
 The above methods allow you to build paths on the value passed into the expression (either a JsonValue or JsonArray).  If you'd like to build a path on the root object within an expression, use the `JsonPathRoot` static class to start the path.  (These non-extension methods are specifically purposed for referencing the root.  This is why they're segregated into a separate class.)
 
-#####Examples
+##### Examples
 
 Below is the Manatee.Json implementations of the examples presented on Mr. Goessner's post.
 
@@ -132,13 +132,13 @@ As the field updates, the path evaluation will change accordingly.
 
 > **IMPORTANT:** The methods contained within `PathExpressionExtensions` and `JsonPathRoot` will throw a `InvalidOperationException` if called outside of the context of one of the `JsonPathWith` methods.
 
-#####Parsing
+##### Parsing
 
 Parsing string representations of JSONPaths is quite simple.  The `JsonPath` class exposes a `Parse(string)` method.  If there is a problem with the string which is passed, it will throw a `JsonPathSyntaxException` which contains the portion of the path which was successfully parsed.
 
 The return is the `JsonPath` instance.  It's really that simple.  The benefit of building the path with the extension methods is that you're pretty much guaranteed that the path will be valid if it compiles.
 
-#####Working with `JsonPath`
+##### Working with `JsonPath`
 
 Evaluating JSONPaths is easy.  The `JsonPath` class exposes the `Evaluate(JsonValue)` method.  This method will return a `JsonArray` containing all matches (or empty if there were none).
 
