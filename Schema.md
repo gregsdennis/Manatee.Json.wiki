@@ -23,6 +23,7 @@ In Manatee.Json, JSON Schema are defined using the `JsonSchema` class, which can
 	<td align="center">Any</td>
 	<td align="left">draft-04, draft-06</td>
 	<td align="left">This is a string value which defines an id for this schema.  Value must be a URI.  When deserialized, a schema will automatically register itself with JsonSchemaRegistry.
+	
 For draft-04, this is represented in JSON as the `id` property; for draft-06, this has been updated to `$id`.</td>
 </tr>
 <tr>
@@ -66,6 +67,7 @@ For draft-04, this is represented in JSON as the `id` property; for draft-06, th
 	<td align="center">Numbers</td>
 	<td align="left">draft-04, draft-06</td>
 	<td align="left">draft-04 (boolean): Defines whether the value in the <code>Maximum</code> property is acceptable.
+
 draft-06 (number): Defines an exclusive maximum.</td>
 </tr>
 <tr>
@@ -79,6 +81,7 @@ draft-06 (number): Defines an exclusive maximum.</td>
 	<td align="center">Numbers</td>
 	<td align="left">draft-04, draft-06</td>
 	<td align="left">draft-04 (boolean): Defines whether the value in the <code>Minimum</code> property is acceptable.
+
 draft-06 (number): Defines an exclusive minimum.</td>
 </tr>
 <tr>
