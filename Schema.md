@@ -1,10 +1,8 @@
-### Schema
-
 The occasion may arise when you wish to validate that a JSON object is in the correct form (has the appropriate keys and the right types of values).  Enter JSON Schema.  Much like XML Schema with XML, JSON Schema defines a pattern for JSON data.  A JSON Schema validator can verify that a given JSON object meets the requirements as defined by the JSON Schema.  This validation can come in handy as a precursor step before deserializing.
 
 More information about JSON Schema can be found at [json-schema.org](http://json-schema.org).
 
-#### Building JSON Schema
+# Building JSON Schema
 
 In Manatee.Json, JSON Schema are defined using the `JsonSchema` class, which can be found in the `Manatee.Json.Schema` namespace.  This object contains the properties you'll need to validate any JSON object.  Let's take a look at this object in a bit more detail to understand all of the parts of a JSON Schema.
 
@@ -234,7 +232,7 @@ draft-06 (number): Defines an exclusive minimum.</td>
 
 > **Note:** You may have noticed there is no `RequiredProperties` property as defined in the JSON Schema Draft-04 and Draft-06 documents.  This is because Manatee.Json maintains that concept within the `JsonSchemaPropertyDefinition` object.  Serialization of the schema accounts for this and translates accordingly.
 
-##### Type Definitions
+## Type Definitions
 
 Type definitions are typically used to extend the basic definitions: array, boolean, integer, null, number, object, and string.  Each of these schema types have their own distinct properties.  For instance, the string schema type can have a minimum length requirement.  Type definitions provide a method for naming a string type with a minimum length so that it can be referenced anywhere within the JSON Schema document.
 
@@ -246,7 +244,7 @@ Ideally all type definitions will be contained in the root schema object's `Defi
 
 See the *References* section below for more information on references.
 
-##### Properties
+## Properties
 
 The most important part of any JSON Schema is the collection of properties it defines.  This is what allows the schema to validate that a JSON object contains the right kind of data.
 
@@ -290,7 +288,7 @@ which is declared in Manatee.Json by
 
 Now, the JSON object with a value of `false` will pass validation; the others will pass.  (The ones missing the property pass because it's not listed as required.)
 
-##### `AdditionalProperties` and `PatternProperties`
+## `AdditionalProperties` and `PatternProperties`
 
 According to the JSON Schema documentation, these two properties have a somewhat unique interaction.  In short, the rules governing the validation of these properties are as follows:
 
@@ -313,7 +311,7 @@ Now here's the tricky part.  The behavior of these properties depends on the val
 
 The default value for `AdditionalProperties` is the empty schema, which validates all additional properties (like `True`).
 
-##### References
+## References
 
 Suppose we want to impose a minimum string length of 10 on the `myProperty` value from the above schema.  We can define the schema in two ways:
 
@@ -398,7 +396,7 @@ The schema object has a property which declares which properties are required.  
                 }
         }
 
-##### One Schema to Rule Them All
+## One Schema to Rule Them All
 
 It may be appropriate for a schema to accept multiple kinds of data.  For instance, if you're reading from an API, and your DTOs (Data Transfer Objects) can sometimes be represented as the full object and sometimes by only a string (like an ID), it's useful to have a schema for that object that can validate both cases.
 
@@ -490,9 +488,9 @@ The key here to remember is that `Properties` only validates when the JSON is an
 
 That covers all of the basics for defining and building schema directly.  As expected, schema can also be downloaded and deserialized.  This will be covered in the *Schema Serialization* section below.
 
->**Note:** On occasion, an object may have a property which is of the same type.  In order to declare this kind of property, you should use the static property `Root` found on the `JsonSchemaReference` class.  This will instruct the reference to validate the property against the root schema.
+> **Note:** On occasion, an object may have a property which is of the same type.  In order to declare this kind of property, you should use the static property `Root` found on the `JsonSchemaReference` class.  This will instruct the reference to validate the property against the root schema.
 
-##### Making Code More Readable
+## Making Code More Readable
 
 As of version 8.0.0, alongside support of draft-06, schema can be declared in code more similarly to its JSON representation.  Two features combine to support this syntax: implicit casts from schema types to property and type definitions, and indexers on property and type definition collections.
 
@@ -565,7 +563,7 @@ And from One Schema to Rule Them All, we have
 			Pattern = guidPattern
 		}
 
-#### Validation
+# Validation
 
 The purpose of JSON Schema is to validate that a JSON value meets certain criteria.  Let's take a look at how Manatee.Json schema objects provide this service.
 
@@ -606,7 +604,7 @@ To validate these, all we have to do is pass these into our schema's `Validate()
     var numberResults = schema.Validate(numberJson);
 	var nonObjectResults = schame.Validate(nonObject);
 
-> **IMPORTANT:** You may have noticed that the second parameter is not used.  This parameter is used internally for validating subschema and resolving references and should not be used explicitly.
+> **IMPORTANT** You may have noticed that the second parameter is not used.  This parameter is used internally for validating subschema and resolving references and should not be used explicitly.
 
 The various results objects are of type `SchemaValidationResults`, which has two properties:
 
@@ -620,7 +618,7 @@ In the above example, the following would be reported:
 - `stringJson` passed validation.
 - `nonObject` also passed validation because `properties` and `required` ignore non-object JSON.
 
-#### Schema Serialization
+# Schema Serialization
 
 Of what use would JSON Schema objects be to a developer if they were not serializable to and from JSON?  Not a whole lot.  Therefore, Manatee.Json's schema objects are designed to be completely serializable to and from `JsonObject`s (and subsequently to and from strings).
 
@@ -662,13 +660,13 @@ This is also useful when your schema is defined at a URI.  Simply download the c
     var json = JsonValue.Parse(new WebClient().DownloadString("http://json-schema.org/geo"));
     var schema = JsonSchemaFactory.FromJson(json);
 
-##### Schema Version Selection
+## Schema Version Selection
 
 `JsonSchemaFactory` will make a best guess when deserializing schemata, but many times, both drafts may work for a given schema.  In these cases a default implementation must be used.
 
 To determine the schema version, use `JsonSchemaFactory.SetDefaultSchemaVersion<T>()` and pass in either `JsonSchema04` or `JsonSchema06`.  This will instruct the system to create instances of this type when deserializing and dereferencing schemata.
 
->**NOTE** This method will throw an exception if any type outside of these two are used.
+> **NOTE** This method will throw an exception if any type outside of these two are used.
 
 Somewhat related to schema serialization is the ability to download schema directly.  When you need to do this, it is suggested that you use the `JsonSchemaRegistry.Get()` static method.  Just pass in a URI, and it will download and deserialize the schema automatically.  The benefit to using this method is that the class will also cache the schema for future use.  If there are any references to that URI, it will simply return this schema rather than downloading and deserializing again. 
 
@@ -678,8 +676,8 @@ This static class also exposes additional methods which allow you to manage the 
 - `Unregister(JsonSchema)` - Removes the schema from the cache.
 - `Unregister(string)` - Removes a schema registered to the specified URI from the cache.
 
->**NOTE** To register a schema, it must have a valid `id`.
+> **NOTE** To register a schema, it must have a valid `id`.
 
-### Final Notes
+# Final Notes
 
 Manatee.Json's schema implementation has been designed using the latest draft of JSON Schema: Draft-04.  This is a self-validating schema which serves as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, the Draft-04 schema and the empty schema have been created for you as static properties of the `JsonSchema` class.
