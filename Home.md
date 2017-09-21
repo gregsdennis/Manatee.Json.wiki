@@ -2,7 +2,7 @@ Most JSON libraries skip over the JSON part and move right on to serialization. 
 
 This library is different.  Rather than hiding the JSON structure, Manatee.Json proudly exposes it.  In fact, working with the object model is an integral part of using this library.
 
-# Why create another JSON library?
+## Why create another JSON library?
 
 I was introduced to the JSON format while working for a previous employer where we were designing remote systems for flight simulators and the JSON data format was specified by the client.  Those programs were written in C and were quite limited as they had to run on microcontrollers.
 
