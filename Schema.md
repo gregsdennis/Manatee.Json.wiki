@@ -301,7 +301,9 @@ This is declared in code using the `|` operator.
 According to the JSON Schema documentation, these two properties have a somewhat unique interaction.  In short, the rules governing the validation of these properties are as follows:
 
 - `PatternProperties` defines a collection of Regular Expression/JSON Schema pairs.  If a property name in an object matches a Regular Expression, it must also pass the defined JSON Schema.
-- `AdditionalProperties` may be true, false, or a valid schema.  This is implemented via two static fields on the `AdditionalProperties` type (`True` and `False`) and a general constructor which allows the injection of an `IJsonSchema` implementation.
+- `AdditionalProperties` may be true, false, or a valid schema.
+	- For `JsonSchema04`, this is implemented via two static fields on the `AdditionalProperties` type (`True` and `False`) and a general constructor which allows the injection of an `IJsonSchema` implementation.
+	- For `JsonSchema06`, the property is merely `IJsonSchema` since draft-06 supports booleans as valid schemas.
 
 Now here's the tricky part.  The behavior of these properties depends on the value of `AdditionalProperties`.
 
@@ -599,4 +601,6 @@ This static class also exposes additional methods which allow you to manage the 
 
 ## Final Notes
 
-Manatee.Json's schema implementation has been designed using the latest two drafts of JSON Schema: Draft-04 and Draft-06.  Included with these schemas are self-validating schema (metaschema) which serve as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, both schema classes define their metaschema and the empty schema as static properties.
+Manatee.Json's schema implementation has been designed using the latest two drafts of JSON Schema: draft-04 and draft-06.  Included with these schemas are self-validating schema (metaschema) which serve as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, both schema classes define their metaschema and the empty schema as static properties.
+
+As draft-06 supports booleans as valid schema, an implicit cast has been created from `bool` to `JsonSchema06`.  These are translated to the static properties `JsonSchema06.True` and `JsonSchema06.False`.  This cast will not work implicitly when assigning to a property of type `IJsonSchema`; an explicit cast will be required.
