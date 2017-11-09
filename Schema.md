@@ -212,7 +212,13 @@ draft-06 (number): Defines an exclusive minimum.</td>
 	<td align="center"><code>Format</code></td>
 	<td align="center">Strings</td>
 	<td align="left">draft-04, draft-06</td>
-	<td align="left">Not specifically part of the JSON Schema Draft-04 document, this keyword allows further validation on strings.</td>
+	<td align="left">Allows special validation on strings.</td>
+</tr>
+<tr>
+	<td align="center"><code>Required</code></td>
+	<td align="center">Objects</td>
+	<td align="left">draft-04, draft-06</td>
+	<td align="left">Lists names of required properties.</td>
 </tr>
 <tr>
 	<td align="center"><code>ExtraneousDetails</code></td>
@@ -229,9 +235,6 @@ draft-06 (number): Defines an exclusive minimum.</td>
 </tbody>
 </table>
 
-
-> **Note:** You may have noticed there is no `RequiredProperties` property as defined in the JSON Schema Draft-04 and Draft-06 documents.  This is because Manatee.Json maintains that concept within the `JsonSchemaPropertyDefinition` object.  Serialization of the schema accounts for this and translates accordingly.
-
 ### Type Definitions
 
 Type definitions are typically used to extend the basic definitions: array, boolean, integer, null, number, object, and string.  Each of these schema types have their own distinct properties.  For instance, the string schema type can have a minimum length requirement.  Type definitions provide a method for naming a string type with a minimum length so that it can be referenced anywhere within the JSON Schema document.
@@ -240,7 +243,7 @@ To reference a type definition from within the JSON Schema document, the relativ
 
     #/definitions/[type name]
 
-Ideally all type definitions will be contained in the root schema object's `Definitions` collection, however they could appear in non-schema-standard properties (These will appear in the `ExtraneousDetails` collection on the `JsonSchema` object.).  References to type definitions can even be made from other type definitions.
+Ideally all type definitions will be contained in the root schema object's `Definitions` collection, however they could technically appear in non-schema-standard properties (These will appear in the `ExtraneousDetails` collection on the `JsonSchema` object.).  References to type definitions can even be made from other type definitions.
 
 See the *References* section below for more information on references.
 
@@ -256,9 +259,9 @@ which can declared in Manatee.Json by
 
     var schema = new JsonSchema06
         {
-            Properties = new JsonSchemaPropertyDefinitionCollection
+            Properties = new Dictionary<string, IJsonSchema>
                 {
-                    new JsonSchemaPropertyDefinition("myProperty")
+                    ["myProperty"] = new JsonSchema06()
                 }
         }
 
@@ -277,16 +280,21 @@ which is declared in Manatee.Json by
 
     var schema = new JsonSchema06
         {
-            Properties = new JsonSchemaPropertyDefinitionCollection
+            Properties = new Dictionary<string, IJsonSchema>
                 {
-                    new JsonSchemaPropertyDefinition("myProperty")
-						{
-                            Type = new JsonSchema06 {Type = JsonSchemaTypeDefinition.String},
-                        }
+                    ["myProperty"] = new JsonSchema06 {Type = JsonSchemaType.String}
                 }
         }
 
 Now, the JSON object with a value of `false` will pass validation; the others will pass.  (The ones missing the property pass because it's not listed as required.)
+
+The `JsonSchemaType` enumeration is marked with a `Flags` attribute, so that they can be combined.  For instance, the JSON Schema draft-06 metaschema declares a type of both `boolean` and `object`.  This is done in an array
+
+	{"type": ["object", "boolean"]}
+
+This is declared in code using the `|` operator.
+
+	var schema = new JsonSchema06 { Type = JsonSchemaType.Object | JsonSchemaType.Boolean };
 
 ### `AdditionalProperties` and `PatternProperties`
 
@@ -344,25 +352,22 @@ As you can see, the reference is defined by an object with a special key: `"$ref
 
     var schema = new JsonSchema06
         {
-            Definitions = new JsonSchemaTypeDefinitionCollection
+            Definitions = new Dictionary<string, object>
                 {
-                    new JsonSchemaTypeDefinition("stringWithMinLenth10")
-                        {
-                            Definition = new JsonSchema06
-								{
-									Type = JsonSchemaTypeDefinition.String},
-									MinLength = 10
-								}
-                        }
+                    ["stringWithMinLenth10"] = new JsonSchema06
+						{
+							Type = JsonSchemaTypeDefinition.String},
+							MinLength = 10
+						}
                 },
-            Properties = new JsonSchemaPropertyDefinitionCollection
+            Properties = new Dictionary<string, object>
                 {
-                    new JsonSchemaPropertyDefinition("myProperty")
-                        {
-                            Type = new JsonSchemaReference("#/definitions/stringWithMinLength10", typeof(JsonSchema06))
-                        }
+                    ["myProperty"] = new JsonSchemaReference("#/definitions/stringWithMinLength10",
+															 typeof(JsonSchema06))
                 }
         }
+
+> **NOTE** We need to tell the `JsonSchemaReference` class what version of schema we'd like constructed if the schema doesn't itself declare a version.
 
 The declaration is very similar to the schema itself.  Defining a new type is typically done when that type is used for several properties.  In the above example, it is somewhat unnecessary.
 
@@ -378,23 +383,20 @@ As a final note on properties, let's take a look at how the latest version of JS
         "required":["myProperty"]
     }
 
-The schema object has a property which declares which properties are required.  However, in Manatee.Json, it is the property itself which declares whether it is required:
+The schema object has a property which declares which properties are required.  Manatee.Json is very similar:
 
     var schema = new JsonSchema06
         {
-            Properties = new JsonSchemaPropertyDefinitionCollection
+            Properties = new Dictionary<string, IJsonSchema>
                 {
-                    new JsonSchemaPropertyDefinition("myProperty")
-                        {
-                            Type = new JsonSchema06
-								{
-									Type = JsonSchemaTypeDefinition.String,
-									MinLength = 10
-								}
-                            IsRequired = true
-                        }
-                }
-        }
+                    ["myProperty")] = new JsonSchema06
+						{
+							Type = JsonSchemaTypeDefinition.String,
+							MinLength = 10
+						}
+                },
+			Required = new [] {"myProperty"}
+        };
 
 ### One Schema to Rule Them All
 
@@ -424,7 +426,7 @@ or simply a string (interpreted to be the ID)
 Such a schema could look like
 
 	{
-		"type" : ["object","string"],
+		"type" : [ "object", "string" ],
 		"properties" : {
 			"Id" : {
 				"type" : "string",
@@ -453,32 +455,22 @@ This would be built in Manatee.Json as
 	var guidPattern = "^[a-fA-F0-9]{8}-([a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$";
 	var schema = new JsonSchema
 		{
-            Type = new MultiSchemaTypeDefinition(JsonSchemaTypeDefinition.String,
-												 JsonSchemaTypeDefinition.Object),
-            Properties = new JsonSchemaPropertyDefinitionCollection
+            Type = JsonSchemaType.String | JsonSchemaType.Object,
+            Properties = new Dictionary<string, object>
                 {
-                    new JsonSchemaPropertyDefinition("Id")
-                        {
-							Type = new JsonSchema06
-								{
-									Type = JsonSchemaTypeDefinition.String,
-									Pattern = guidPattern
-								}
+                    ["Id"] = new JsonSchema06
+						{
+							Type = JsonSchemaType.String,
+							Pattern = guidPattern
                         },
-                    new JsonSchemaPropertyDefinition("Score")
-                        {
-                            Type = new JsonSchema06
-								{
-									Type = JsonSchemaTypeDefinition.Number,
-									Minimum = 0
-								}
+                    ["Score"] = new JsonSchema06
+						{
+							Type = JsonSchemaType.Number,
+							Minimum = 0
                         },
-                    new JsonSchemaPropertyDefinition("Username")
-                        {
-                            Type = new JsonSchema06
-								{
-									Type = JsonSchemaTypeDefinition.String
-								}
+                    ["Username"] = new JsonSchema06
+						{
+							Type = JsonSchemaType.String
                         },
                 },
 			Pattern = guidPattern
@@ -488,80 +480,7 @@ The key here to remember is that `Properties` only validates when the JSON is an
 
 That covers all of the basics for defining and building schema directly.  As expected, schema can also be downloaded and deserialized.  This will be covered in the *Schema Serialization* section below.
 
-> **Note:** On occasion, an object may have a property which is of the same type.  In order to declare this kind of property, you should use the static property `Root` found on the `JsonSchemaReference` class.  This will instruct the reference to validate the property against the root schema.
-
-### Making Code More Readable
-
-As of version 8.0.0, alongside support of draft-06, schema can be declared in code more similarly to its JSON representation.  Two features combine to support this syntax: implicit casts from schema types to property and type definitions, and indexers on property and type definition collections.
-
-Let's take a look at how this can reduce the code contained in this wiki page.
-
-From the Properties section, we have
-
-    var schema = new JsonSchema06
-        {
-            Properties = new JsonSchemaPropertyDefinitionCollection
-                {
-                    ["myProperty"] = JsonSchema06.Empty
-                }
-        }
-
-and
-
-    var schema = new JsonSchema06
-        {
-            Properties = new JsonSchemaPropertyDefinitionCollection
-                {
-                    ["myProperty"] = new JsonSchema06
-						{
-                            Type = nJsonSchemaTypeDefinition.String
-                        }
-                }
-        }
-
-From the References section, we have
-
-    var schema = new JsonSchema06
-        {
-            Definitions = new JsonSchemaTypeDefinitionCollection
-                {
-                    ["stringWithMinLenth10"] = new JsonSchema06
-						{
-							Type = JsonSchemaTypeDefinition.String,
-							MinLength = 10
-						}
-                },
-            Properties = new JsonSchemaPropertyDefinitionCollection
-                {
-                    ["myProperty"] = new JsonSchemaReference("#/definitions/stringWithMinLength10", typeof(JsonSchema06))
-                }
-        }
-
-And from One Schema to Rule Them All, we have
-
-	var schema = new JsonSchema
-		{
-            Type = new MultiSchemaTypeDefinition(JsonSchemaTypeDefinition.String,
-												 JsonSchemaTypeDefinition.Object),
-            Properties = new JsonSchemaPropertyDefinitionCollection
-                {
-                    ["Id"] = new JsonSchema06
-						{
-							Type = JsonSchemaTypeDefinition.String,
-							Pattern = guidPattern
-                        },
-                    ["Score"] = new JsonSchema06
-						{
-							Type = JsonSchemaTypeDefinition.Number,
-							Minimum = 0
-                        },
-                    ["Username"] = new JsonSchema06
-						{
-							Type = JsonSchemaTypeDefinition.String
-						}
-                },
-			Pattern = guidPattern
-		}
+> **Note:** On occasion, an object may have a property which is of the same type.  In order to declare this kind of property, you should use the static property `Root` defined on the appropriate schema class.  This will instruct the reference to validate the property against the root schema.
 
 ## Validation
 
@@ -680,4 +599,4 @@ This static class also exposes additional methods which allow you to manage the 
 
 ## Final Notes
 
-Manatee.Json's schema implementation has been designed using the latest draft of JSON Schema: Draft-04.  This is a self-validating schema which serves as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, the Draft-04 schema and the empty schema have been created for you as static properties of the `JsonSchema` class.
+Manatee.Json's schema implementation has been designed using the latest two drafts of JSON Schema: Draft-04 and Draft-06.  Included with these schemas are self-validating schema (metaschema) which serve as a basis for all other schema.  This means that any schema you create must pass validation by this base schema.  Furthermore, both schema classes define their metaschema and the empty schema as static properties.

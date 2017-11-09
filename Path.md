@@ -45,9 +45,9 @@ To represent JSONPaths, Manatee.Json exposes the `JsonPath` object.  To create a
 
 > **NOTE**  The extension methods return a new `JsonPath` instance rather than modifying the passed instance.  This behavior emulates that of Linq extension methods.
 
+- `Name()` - Adds `.*`.
 - `Name(string)` - Adds a `.` operator and a key.
 - `Length()` - Adds `.length`.
-- `Wildcard()` - Adds `.*`.
 - `Array()` - Adds `[*]`
 - `Array(params Slice[])` - Adds `[]` with a list of indices and slices to return.
 - `Array(Expression<Func<JsonArray, int>>)` - Adds `[()]` with a function which takes a `JsonArray` and returns an `int`.
@@ -89,7 +89,7 @@ Below is the Manatee.Json implementations of the examples presented on Mr. Goess
 - `$..author`
 	- `JsonPathWith.Search("author")`
 - `$.store.*`
-	- `JsonPathWith.Name("store").WildCard()`
+	- `JsonPathWith.Name("store").Name()`
 - `$.store..price`
 	- `JsonPathWith.Name("store").Search("price")`
 - `$..book[2]`
@@ -126,7 +126,7 @@ You can even use local and instance fields in your expression:
 
 As the field updates, the path evaluation will change accordingly.
 
-> **IMPORTANT** While you *may* use local and instance fields in your expressions, the extension methods currently only support literal arguments.  Passing fields, properties, or method calls into these methods will throw a `NotSupportedException`.
+> **IMPORTANT** While you may use local and instance fields *in your expressions*, the extension methods currently only support literal arguments.  Passing fields, properties, or method calls into these methods will throw a `NotSupportedException`.
 
 > **IMPORTANT** The methods contained within `PathExpressionExtensions` and `JsonPathRoot` will throw a `InvalidOperationException` if called outside of the context of one of the `JsonPathWith` methods.
 
