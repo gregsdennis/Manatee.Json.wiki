@@ -446,12 +446,12 @@ Such a schema could look like
 
 This schema defines:
 
-    - that the JSON could be a string or an object
-    - that, if an object, it should have properties
-        - `Id` as a string matching a GUID RegEx
-        - `Score` as a number greater than or equal to 0
-        - `Username` as any string
-    - that, if a string, it should match a GUID RegEx
+- that the JSON could be a string or an object
+- that, if an object, it should have properties
+	- `Id` as a string matching a GUID RegEx
+	- `Score` as a number greater than or equal to 0
+	- `Username` as any string
+- that, if a string, it should match a GUID RegEx
 
 This would be built in Manatee.Json as
 
