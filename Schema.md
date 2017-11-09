@@ -364,8 +364,9 @@ As you can see, the reference is defined by an object with a special key: `"$ref
                 },
             Properties = new Dictionary<string, object>
                 {
-                    ["myProperty"] = new JsonSchemaReference("#/definitions/stringWithMinLength10",
-                                                             typeof(JsonSchema06))
+                    ["myProperty"] = new JsonSchemaReference(
+                        "#/definitions/stringWithMinLength10",
+                        typeof(JsonSchema06))
                 }
         }
 
