@@ -147,7 +147,7 @@ The serializer can automatically serialize most types.  There are some notes to 
 - Any property marked with the `JsonIgnore` attribute will not be serialized.
 - Any property marked with the `JsonMapTo` attribute will be serialized to the supplied key, not to the property name.  This can be used to support non-property-friendly keys within JSON objects.
 
-Any type that does not implement `IJsonSerializable` and cannot be properly auto-serialized will need to be registered, or else it will be ignored by the serializer.
+Any type that does not implement `IJsonSerializable` and cannot be properly auto-serialized will need to be registered, or else it will be ignored by the serializer. 
 
 ## Type Serialization
 
@@ -162,6 +162,8 @@ To deserialize an object, call the `Deserialize<T>()` method with the appropriat
 To deserialize a type, call the `DeserializeType<T>()` method with the appropriate type argument.
  
 If the JSON structure contains keys that are not properties of the object or type, the associated values are ignored by default.  Any properties which are not explicitly set in the JSON structure will remain the default value for the type of that property.
+
+Deserializing the type `object` or `dynamic` will result in an `ExpandoObject` that contains all of the properties contained within the JSON.  Since nested properties cannot be determined, they will also be deserialized as `ExpandoObject`.
 
 ## Deserialization of abstract class and interface types
 
@@ -270,3 +272,13 @@ The `JsonSerializerOptions` object represents a series of options available for 
 	- `true` will encode public fields.
 	- `false` will ignore fields.
 	- The default is `false`.
+- `SerializationNameTransform`
+	- Provides a key transformation method used during serialization; for instance, reversing the string.
+	- The default implementation provides no transformation.
+- `DeserializationNameTransform`
+	- Provides a key transformation method used during deserialization; for instance, un-reversing the string.
+	- The default implementation provides no transformation.
+- `OnlyExplicitProperties`
+	- `true` will only serialize those properties defined by the type in the `.Serialize<T>()` call.
+	- `false` will serialize all properties defined by the object.
+	- The default is `false`
