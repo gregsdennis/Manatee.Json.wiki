@@ -165,6 +165,45 @@ If the JSON structure contains keys that are not properties of the object or typ
 
 Deserializing the type `object` or `dynamic` will result in an `ExpandoObject` that contains all of the properties contained within the JSON.  Since nested properties cannot be determined, they will also be deserialized as `ExpandoObject`.
 
+### Validation during deserialization
+
+If so desired, JSON can be validated by a JSON Schema before deserialization of client-defined types.  The schema must be available either:
+
+- by URI (on the web or in a remote or local file) or
+- on the class as a public static property
+
+To enable validation, place the `SchemaAttribute` on the type definition.
+
+    [Schema("http://json-schema.org/geo")]
+	public class Geo
+	{
+		public double Longitude { get; set; }
+		public double Latitude { get; set; }
+	}
+
+or
+
+    [Schema(nameof(Schema))]
+	public class Geo
+	{
+		public static IJsonSchema Schema =>
+			new JsonSchema06
+			{
+				Id = "http://json-schema.org/geo",
+				Schema = "http://json-schema.org/draft-06/schema#",
+				Description = "A geographical coordinate",
+				Type = JsonSchemaType.Object,
+				Definitions = new Dictionary<string, IJsonSchema>
+				{
+					["Longitude"] = new JsonSchema06 { Type = JsonSchemaType.Number },
+					["Latitude"] = new JsonSchema06 { Type = JsonSchemaType.Number }
+				}
+			}
+
+		public double Longitude { get; set; }
+		public double Latitude { get; set; }
+	}
+
 ## Deserialization of abstract class and interface types
 
 The serializer has the ability to automatically deserialize abstract class and interface types.  There are two mechanisms through which this is performed.
