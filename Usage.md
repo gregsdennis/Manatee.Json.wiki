@@ -71,6 +71,8 @@ As shown, the error message will give information as to what went wrong and wher
 
 ## Equality Comparisons
 
+> **IMPORTANT** As of v9.1.0, this functionality will be removed.  When passing null into JsonArray and JsonObject initializers, the null *is* converted to JsonValue.Null, but when setting a variable, the .Net notion is used.  This makes more sense when returning JsonValue from a method and in combination with the `?.` operator.
+
 The equality operators (`==` and `!=`) have been overloaded and the `Equals()` method has been overridden to consider `JsonValue.Null` and `null` to be equal.  This was done to:
 
 - Support the JSON construction described above.  Please see [issue #56](https://github.com/gregsdennis/Manatee.Json/issues/56) for my reasoning behind this.
