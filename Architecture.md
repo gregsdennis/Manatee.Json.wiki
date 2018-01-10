@@ -24,3 +24,5 @@ Similarly to the `JsonObject` class, the `JsonArray` class is implemented as `Li
 Each of these three classes override the `ToString()` method to correctly output in a JSON format.
 
 Implicit casts from `JsonObject`, `JsonArray`, `string`, `double`, and `bool` were created in `JsonValue` to simplify coding and readability.  Also, comparison operators were overridden for the `JsonValue` class.  You can read more on these casts and operators on the [Usage](/gregsdennis/manatee.json/wiki/Usage/) page.
+
+All of the extended JSON functionality supported by this library has dedicated object models, where applicable.

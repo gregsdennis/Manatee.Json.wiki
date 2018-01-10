@@ -69,7 +69,9 @@ As shown, the error message will give information as to what went wrong and wher
 
 `JsonValue.Parse()` will fail quickly at the first error.
 
-## Equality Comparisons
+## Equality Comparisons With Null
+
+> **IMPORTANT** It was found that the below equality functionality was confusing instead of merely unintuitive.  Thus this behavior has been disabled as of v9.1.0.
 
 The equality operators (`==` and `!=`) have been overloaded and the `Equals()` method has been overridden to consider `JsonValue.Null` and `null` to be equal.  This was done to:
 

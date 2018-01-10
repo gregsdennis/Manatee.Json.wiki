@@ -66,6 +66,8 @@ the resulting JSON would look like this:
 
 When the serializer encounters the reference key, it knows to look up that GUID and insert the corresponding object.
 
+> **NOTE** Due to the nature of value types (structs), maintaining references is not enabled for them.
+
 ## IJsonSerializable
 
 This interface has been created to allow objects to define their own serialization requirements.  In this way, non-public members may be serialized and deserialized.  These requirements will be respected when the object is serialized as a member of another object.  The interface exposes two methods:
@@ -81,13 +83,14 @@ At minimum, the `FromJson()` method should correctly deserialize the output from
 
 ## JsonSerializationTypeRegistry
 
-This static class has been implemented as a work-around for those objects which are not controlled by the client and will not be auto-serialized properly or as desired.  Many explicit types, such as `DateTime`, and generic types, such as `Nullable<T>`, are examples of these.
+This class has been implemented as a work-around for those objects which are not controlled by the client and will not be auto-serialized properly or as desired.  Many explicit types, such as `DateTime`, and generic types, such as `Nullable<T>`, are examples of these.
 
 Some common explicit types are automatically registered.  These include:
 
 - `System.DateTime`
 - `System.TimeSpan`
 - `System.Guid`
+- `System.Uri`
 - *more to come as they are requested*
 
 To register explicit types such as these, first two methods must be implemented: one that converts to a `JsonValue`, and one that converts back from a `JsonValue` to an instance of the type.  Then a call is made to the `RegisterType<T>()` method.  For example, registering the `System.Drawing.Point` object could be implemented as follows:
@@ -163,7 +166,7 @@ To deserialize a type, call the `DeserializeType<T>()` method with the appropria
  
 If the JSON structure contains keys that are not properties of the object or type, the associated values are ignored by default.  Any properties which are not explicitly set in the JSON structure will remain the default value for the type of that property.
 
-Deserializing the type `object` or `dynamic` will result in an `ExpandoObject` that contains all of the properties contained within the JSON.  Since nested properties cannot be determined, they will also be deserialized as `ExpandoObject`.
+Deserializing the type `object` or `dynamic` will result in an `ExpandoObject` that contains all of the properties contained within the JSON.  Since the types of nested properties cannot be determined, they will also be deserialized as `ExpandoObject`.
 
 ### Validation during deserialization
 
