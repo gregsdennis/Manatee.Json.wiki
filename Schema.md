@@ -235,7 +235,7 @@ draft 6/7 (number): Defines an exclusive minimum.</td>
 <tr>
 	<td align="center"><code>If/Then/Else</code></td>
 	<td align="center">Any</td>
-	<td align="left">6/7</td>
+	<td align="left">7</td>
 	<td align="left">Each property defines a schema.  If the `If` schema passes validation, the `Then` schema is validated, otherwise the `Else` schema is validated.</td>
 </tr>
 </tbody>
