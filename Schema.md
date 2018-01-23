@@ -380,6 +380,14 @@ As you can see, the reference is defined by an object with a special key: `"$ref
 
 The declaration is very similar to the schema itself.  Defining a new type is typically done when that type is used for several properties.  In the above example, it is somewhat unnecessary.
 
+External references are a useful way to organize complex type hierarchies; they allow a type defined in one schema to be referenced in another schema. For example, the following are all valid syntax:
+* `{"$ref": "http://example.com/otherSchema.json"}`
+* `{"$ref": "http://example.com/otherSchema.json#/definitions/exampleType"}`
+* `{"$ref": "./otherSchema.json"}`
+* `{"$ref": "../otherSchema.json#/definitions/exampleType"}`
+
+In other words, references can use either absolute or relative URIs to indicate external schemas, in addition to an optional JSON pointer to the part of the file being referenced. External references do not need to comply to the same meta-schema as the file doing the referencing; a schema complying to draft 4 can reference an external schema complying to draft 7, and vice versa. Manatee.Json can automatically access external references using the JsonSchemaFactory.FromJson function, which has an optional parameter for the document's URI &mdash; necessary information for resolving relative URIs.
+
 As a final note on properties, let's take a look at how the latest version of JSON Schema (draft 4) defines properties which are required by making the `myProperty` property required.  The schema itself would look like this:
 
 	{
