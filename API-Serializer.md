@@ -1,0 +1,206 @@
+# JsonSerializer
+
+Serializes and deserializes objects and types to and from JSON structures.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- JsonSerializer
+
+## Methods
+
+### Deserialize&lt;T&gt;(JsonValue json)
+
+Deserializes a JSON structure to an object of the appropriate type.
+
+**Type Parameter:** T (no constraints)
+
+The type of the object that the JSON structure represents.
+
+**Parameter:** json
+
+The JSON representation of the object.
+
+**Returns:** The deserialized object.
+
+**Exception:** Manatee.Json.Serialization.TypeDoesNotContainPropertyException
+
+Optionally thrown during automatic
+deserialization when the JSON contains a property which is not defined by the requested
+type.
+
+### void DeserializeType&lt;T&gt;(JsonValue json)
+
+Deserializes a JSON structure to the public static properties of a type.
+
+**Type Parameter:** T (no constraints)
+
+The type to deserialize.
+
+**Parameter:** json
+
+The JSON representation of the type.
+
+**Exception:** Manatee.Json.Serialization.TypeDoesNotContainPropertyException
+
+Optionally thrown during automatic
+deserialization when the JSON contains a property which is not defined by the requested
+type.
+
+### [JsonValue](API-Json#jsonvalue) GenerateTemplate&lt;T&gt;()
+
+Generates a template JSON inserting default values.
+
+**Type Parameter:** T (no constraints)
+
+
+
+**Returns:** 
+
+### [JsonValue](API-Json#jsonvalue) Serialize&lt;T&gt;(T obj)
+
+Serializes an object to a JSON structure.
+
+**Type Parameter:** T (no constraints)
+
+The type of the object to serialize.
+
+**Parameter:** obj
+
+The object to serialize.
+
+**Returns:** The JSON representation of the object.
+
+### [JsonValue](API-Json#jsonvalue) SerializeType&lt;T&gt;()
+
+Serializes the public static properties of a type to a JSON structure.
+
+**Type Parameter:** T (no constraints)
+
+The type to serialize.
+
+**Returns:** The JSON representation of the type.
+
+# JsonIgnoreAttribute
+
+Applied to properties to indicate that they are not to be serialized.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Attribute
+- JsonIgnoreAttribute
+
+# JsonMapToAttribute
+
+Allows the user to specify how a property is mapped during serialization.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Attribute
+- JsonMapToAttribute
+
+## Constructors
+
+### JsonMapToAttribute(string key)
+
+Creates a new instance fo the [JsonMapToAttribute](API-Serializer#jsonmaptoattribute) class.
+
+**Parameter:** key
+
+The JSON object key.
+
+# SchemaAttribute
+
+Indicates that a type should be validated by a JSON Schema before deserializing.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Attribute
+- SchemaAttribute
+
+## Constructors
+
+### SchemaAttribute(string source)
+
+Creates a new instance of the [SchemaAttribute](API-Serializer#schemaattribute).
+
+**Parameter:** source
+
+The source of the schema.
+
+# JsonSerializationException
+
+Thrown when an error occurs during serialization or deserialization.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Exception
+- JsonSerializationException
+
+## Constructors
+
+### JsonSerializationException(string message, Exception innerException)
+
+Creates a new instance of the [JsonSerializationException](API-Serializer#jsonserializationexception) class.
+
+**Parameter:** message
+
+**Parameter:** innerException
+
+### Exception(string message, Exception innerException)
+
+Creates a new instance of the [JsonSerializationException](API-Serializer#jsonserializationexception) class.
+
+**Parameter:** message
+
+**Parameter:** innerException
+
+# TypeDoesNotContainPropertyException
+
+Optionally thrown when deserializing and the JSON structure contains property names
+which are not valid for the type requested.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Exception
+- TypeDoesNotContainPropertyException
+
+# TypeInstantiationException
+
+Thrown when a type cannot be instantiated.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- Exception
+- TypeInstantiationException
+
+## Constructors
+
+### TypeInstantiationException(Type type)
+
+Creates a new instance of the [TypeInstantiationException](API-Serializer#typeinstantiationexception) class.
+
+**Parameter:** type
+
+The type which could not be instantiated.
+

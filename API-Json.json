@@ -10,7 +10,7 @@
 		},
 		{
 			"assembly": "Manatee.Json",
-			"type": "Manatee.Json.JsonIncorrectValueTypeException"
+			"type": "Manatee.Json.JsonValueIncorrectTypeException"
 		},
 		{
 			"assembly": "Manatee.Json",
@@ -31,14 +31,6 @@
 		{
 			"assembly": "Manatee.Json",
 			"type": "Manatee.Json.JsonSyntaxException"
-		},
-		{
-			"assembly": "Manatee.Json",
-			"type": "Manatee.Json.LinqExtensions"
-		},
-		{
-			"assembly": "Manatee.Json",
-			"type": "Manatee.Json.XmlExtensions"
 		}
 	]
 }

@@ -15,7 +15,9 @@
 #### API Documentation
 
 - [JsonValues](API-Json)
+    - [Extensions](API-JsonExtensions)
 - [JsonSerializer](API-Serializer)
+    - [JsonSerializer](API-Serializer-Options)
 - [JsonPath](API-Path)
 - [JsonPointer](API-Pointer)
 - [JsonSchema](API-Schema)
