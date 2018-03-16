@@ -21,7 +21,6 @@
 - [JsonPath](API-Path)
 - [JsonPointer](API-Pointer)
 - [JsonSchema](API-Schema)
-    - [Options](API-Schema-Options)
     - [Draft 4](API-Schema-4)
     - [Draft 6](API-Schema-6)
     - [Draft 7](API-Schema-7)

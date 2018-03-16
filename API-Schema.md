@@ -126,6 +126,19 @@ Returns a string that represents the current object.
 
 2
 
+# JsonSchemaOptions
+
+Defines options associated with JSON Schema.
+
+**Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
+
+**Inheritance hierarchy:**
+
+- Object
+- JsonSchemaOptions
+
 # JsonSchemaFactory
 
 Defines methods to build schema objects.
