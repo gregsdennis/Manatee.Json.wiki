@@ -63,3 +63,13 @@ Provides results for a JSON Pointer evaluation.
 - Object
 - PointerEvaluationResults
 
+## Properties
+
+### string Error { get; }
+
+Gets any errors that may have resulted in not finding the referenced value.
+
+### [JsonValue](API-Json#jsonvalue) Result { get; }
+
+Gets the referenced value, if found.
+

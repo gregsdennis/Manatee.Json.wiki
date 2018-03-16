@@ -11,6 +11,20 @@ Serializes and deserializes objects and types to and from JSON structures.
 - Object
 - JsonSerializer
 
+## Properties
+
+### Manatee.Json.Serialization.AbstractionMap AbstractionMap { get; set; }
+
+Gets or sets the abstraction map used by this serializer.
+
+### Manatee.Json.Serialization.CustomSerializations CustomSerializations { get; set; }
+
+Gets or sets the set of custom serializations supported by this serializer.
+
+### [JsonSerializerOptions](API-Serializer-Options#jsonserializeroptions) Options { get; set; }
+
+Gets or sets a set of options for this serializer.
+
 ## Methods
 
 ### Deserialize&lt;T&gt;(JsonValue json)
@@ -161,6 +175,13 @@ Creates a new instance fo the [JsonMapToAttribute](API-Serializer#jsonmaptoattri
 
 The JSON object key.
 
+## Properties
+
+### string MapToKey { get; }
+
+Specifies the key in the JSON object which maps to the property to which
+this attribute is applied.
+
 # SchemaAttribute
 
 Indicates that a type should be validated by a JSON Schema before deserializing.
@@ -184,6 +205,12 @@ Creates a new instance of the [SchemaAttribute](API-Serializer#schemaattribute).
 **Parameter:** source
 
 The source of the schema.
+
+## Properties
+
+### string Source { get; }
+
+The source of the schema. May be an absolute URI or the name of a static property defined on the type.
 
 # JsonSerializationException
 
@@ -231,6 +258,16 @@ which are not valid for the type requested.
 - Object
 - Exception
 - TypeDoesNotContainPropertyException
+
+## Properties
+
+### [JsonValue](API-Json#jsonvalue) Json { get; }
+
+Gets the portion of the JSON structure which contain the invalid properties.
+
+### Type Type { get; }
+
+Gets the type.
 
 # TypeInstantiationException
 

@@ -53,6 +53,12 @@ For draft-06 schema, only use this for absolute URIs.
 
 Defines a URI format via System.Uri.IsWellFormedUriString(System.String,System.UriKind)
 
+## Properties
+
+### string Key { get; }
+
+A string key which specifies this string format.
+
 ## Methods
 
 ### static [StringFormat](API-Schema-Misc#stringformat) GetFormat(string formatKey)
@@ -77,7 +83,7 @@ The value to validate.
 
 # ContentEncoding
 
-Defines possible values for the draft-07 JSON Schema property Manatee.Json.Schema.JsonSchema07.ContentEncoding.
+Defines possible values for the draft-07 JSON Schema property [ContentEncoding](API-Schema-7#contentencoding-contentencoding--get-set-).
 
 **Assembly:** Manatee.Json.dll
 
@@ -142,6 +148,17 @@ Prohibits additional items in the JSON.
 ### static [AdditionalItems](API-Schema-Misc#additionalitems) True
 
 Allows any additional items to be added to the JSON.
+
+## Properties
+
+### [IJsonSchema](API-Schema#ijsonschema) Definition { get; set; }
+
+Defines a schema to which any additional properties must validate.
+
+**Exception:** Manatee.Json.ReadOnlyException
+
+Thrown when attempting to set the definition
+of one of the static [AdditionalProperties](API-Schema-Misc#additionalproperties) fields.
 
 ## Methods
 
@@ -249,6 +266,17 @@ Prohibits additional properties in the JSON.
 ### static [AdditionalProperties](API-Schema-Misc#additionalproperties) True
 
 Allows any additional property to be added to the JSON.
+
+## Properties
+
+### [IJsonSchema](API-Schema#ijsonschema) Definition { get; set; }
+
+Defines a schema to which any additional properties must validate.
+
+**Exception:** Manatee.Json.ReadOnlyException
+
+Thrown when attempting to set the definition
+of one of the static [AdditionalProperties](API-Schema-Misc#additionalproperties) fields.
 
 ## Methods
 
@@ -415,6 +443,12 @@ Defines properties and methods required to represent dependencies within JSON Sc
 
 - IJsonSchemaDependency
 
+## Properties
+
+### string PropertyName { get; }
+
+Gets or sets the property with the dependency.
+
 ## Methods
 
 ### [JsonValue](API-Json#jsonvalue) GetJsonData()
@@ -466,6 +500,12 @@ A minimal required property dependency.
 
 Additional property dependencies.
 
+## Properties
+
+### string PropertyName { get; }
+
+Gets or sets the property with the dependency.
+
 ## Methods
 
 ### [JsonValue](API-Json#jsonvalue) GetJsonData()
@@ -513,6 +553,12 @@ The property name.
 
 The schema which must be validated.
 
+## Properties
+
+### string PropertyName { get; }
+
+Gets or sets the property with the dependency.
+
 ## Methods
 
 ### [JsonValue](API-Json#jsonvalue) GetJsonData()
@@ -546,6 +592,24 @@ Represents a collection of schemata.
 - Object
 - List&lt;IJsonSchema&gt;
 - JsonSchemaCollection
+
+## Properties
+
+### System.Uri DocumentPath { get; set; }
+
+Identifies the physical path for the schema document (may be different than the ID).
+
+### string Id { get; set; }
+
+Used to specify which this schema defines.
+
+### string Schema { get; set; }
+
+Used to specify a schema which contains the definitions used by this schema.
+
+#### Remarks
+
+if left null, the default of http://json-schema.org/draft-04/schema# is used.
 
 ## Methods
 

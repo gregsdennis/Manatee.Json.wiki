@@ -32,6 +32,88 @@ The [JsonSerializerOptions](API-Serializer-Options#jsonserializeroptions) instan
 
 Default options used by the serializer.
 
+## Properties
+
+### bool AutoSerializeFields { get; set; }
+
+Gets and sets whether public fields should be serialized during autoserialization.
+
+### bool CaseSensitiveDeserialization { get; set; }
+
+Gets and sets whether the serializer considers case for properties while deserializing.
+
+#### Remarks
+
+This only affects automatic serialization.
+
+### string CustomDateTimeSerializationFormat { get; set; }
+
+Gets and sets a custom serialization format for System.DateTime.
+
+### [DateTimeSerializationFormat](API-Serializer-Options#datetimeserializationformat) DateTimeSerializationFormat { get; set; }
+
+Gets and sets the format for System.DateTime serialization using the default serializer methods.
+
+#### Remarks
+
+If the Manatee.Json.Serialization.JsonSerializationTypeRegistry entry for DateTime has been changed to custom
+methods, this property will have no effect.
+
+### Func&lt;string, string&gt; DeserializationNameTransform { get; set; }
+
+Gets and sets a transformation function for property names during deserialization. Default is no transformation.
+
+### bool EncodeDefaultValues { get; set; }
+
+Gets and sets whether the serializer encodes default values for properties.
+
+#### Remarks
+
+Setting to &#39;true&#39; may significantly increase the size of the JSON structure.
+
+### [EnumSerializationFormat](API-Serializer-Options#enumserializationformat) EnumSerializationFormat { get; set; }
+
+Gets and sets the format for enumeration serialization using the default serializer methods.
+
+#### Remarks
+
+If an entry has been made in Manatee.Json.Serialization.JsonSerializationTypeRegistry for the specific type,
+this property will have no effect.
+
+### string FlagsEnumSeparator { get; set; }
+
+Gets and sets a separator to be used when serializing enumerations marked with the System.FlagsAttribute.
+
+### [InvalidPropertyKeyBehavior](API-Serializer-Options#invalidpropertykeybehavior) InvalidPropertyKeyBehavior { get; set; }
+
+Gets and sets the behavior of the deserializer when a JSON structure is passed which
+contains invalid property keys.
+
+### bool OnlyExplicitProperties { get; set; }
+
+Gets and sets whether the serializer will serialize only the properties defined by the
+type given as the generic parameter.
+
+### [PropertySelectionStrategy](API-Serializer-Options#propertyselectionstrategy) PropertySelectionStrategy { get; set; }
+
+Gets and sets which properties are automatically included while serializing.
+
+### [IResolver](API-Serializer-Options#iresolver) Resolver { get; set; }
+
+Gets and sets an [IResolver](API-Serializer-Options#iresolver) implementation for instantiating objects while deserializing.
+
+### Func&lt;string, string&gt; SerializationNameTransform { get; set; }
+
+Gets and sets a transformation function for property names during serialization. Default is no transformation.
+
+### [TypeNameSerializationBehavior](API-Serializer-Options#typenameserializationbehavior) TypeNameSerializationBehavior { get; set; }
+
+Gets and sets whether the serializer always includes the type name while serializing.
+
+#### Remarks
+
+This only affects automatic serialization.
+
 # InvalidPropertyKeyBehavior
 
 Enumeration of behavior options for the deserializer when a JSON structure is passed which
@@ -90,7 +172,7 @@ Output is a numeric value representing the number of milliseconds since January 
 
 ### Custom
 
-Output is formatted using the Manatee.Json.Serialization.JsonSerializerOptions.CustomDateTimeSerializationFormat property.
+Output is formatted using the [CustomDateTimeSerializationFormat](API-Serializer-Options#string-customdatetimeserializationformat--get-set-) property.
 
 # EnumSerializationFormat
 

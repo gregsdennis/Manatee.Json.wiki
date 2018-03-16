@@ -56,6 +56,77 @@ Globally defined null-valued JSON value.
 
 Use this when initializing a JSON object or array.
 
+## Properties
+
+### [JsonArray](API-Json#jsonarray) Array { get; }
+
+Accesses the [JsonValue](API-Json#jsonvalue) as a JSON array.
+
+**Exception:** Manatee.Json.JsonValueIncorrectTypeException
+
+Thrown when this [JsonValue](API-Json#jsonvalue) does not contain a Json array.
+
+#### Remarks
+
+Setting the value as a JSON array will automatically change the [JsonValue](API-Json#jsonvalue)&#39;s type and
+discard the old data.
+
+### bool Boolean { get; }
+
+Accesses the [JsonValue](API-Json#jsonvalue) as a boolean.
+
+**Exception:** Manatee.Json.JsonValueIncorrectTypeException
+
+Thrown when this [JsonValue](API-Json#jsonvalue) does not contain a boolean.
+
+#### Remarks
+
+Setting the value as a boolean will automatically change the [JsonValue](API-Json#jsonvalue)&#39;s type and
+discard the old data.
+
+### double Number { get; }
+
+Accesses the [JsonValue](API-Json#jsonvalue) as a numeric value.
+
+**Exception:** Manatee.Json.JsonValueIncorrectTypeException
+
+Thrown when this [JsonValue](API-Json#jsonvalue) does not contain a numeric value.
+
+#### Remarks
+
+Setting the value as a numeric value will automatically change the [JsonValue](API-Json#jsonvalue)&#39;s type and
+discard the old data.
+
+### [JsonObject](API-Json#jsonobject) Object { get; }
+
+Accesses the [JsonValue](API-Json#jsonvalue) as a JSON object.
+
+**Exception:** Manatee.Json.JsonValueIncorrectTypeException
+
+Thrown when this [JsonValue](API-Json#jsonvalue) does not contain a Json object.
+
+#### Remarks
+
+Setting the value as a JSON object will automatically change the [JsonValue](API-Json#jsonvalue)&#39;s type and
+discard the old data.
+
+### string String { get; }
+
+Accesses the [JsonValue](API-Json#jsonvalue) as a string.
+
+**Exception:** Manatee.Json.JsonValueIncorrectTypeException
+
+Thrown when this [JsonValue](API-Json#jsonvalue) does not contain a string.
+
+#### Remarks
+
+Setting the value as a string will automatically change the [JsonValue](API-Json#jsonvalue)&#39;s type and
+discard the old data.
+
+### [JsonValueType](API-Json#jsonvaluetype) Type { get; }
+
+Gets the value type of the existing data.
+
 ## Methods
 
 ### static bool op_Equality(JsonValue a, JsonValue b)
@@ -278,6 +349,16 @@ Thrown when a value is accessed via the incorrect type accessor.
 - InvalidOperationException
 - JsonValueIncorrectTypeException
 
+## Properties
+
+### [JsonValueType](API-Json#jsonvaluetype) RequestedType { get; }
+
+The type requested.
+
+### [JsonValueType](API-Json#jsonvaluetype) ValidType { get; }
+
+The correct type for the [JsonValue](API-Json#jsonvalue) that threw the exception.
+
 # JsonObject
 
 Represents a collection of key:value pairs in a JSON structure.
@@ -441,6 +522,12 @@ a JSON array of values, or a nested JSON object.
 
 Creates an empty instance of a JSON array.
 
+## Properties
+
+### [ArrayEquality](API-Json#arrayequality) EqualityStandard { get; set; }
+
+Defines how this [JsonArray](API-Json#jsonarray) evaluates equality.
+
 ## Methods
 
 ### void Add(JsonValue item)
@@ -533,6 +620,28 @@ Provides some configurability around the basic JSON entities.
 - Object
 - JsonOptions
 
+## Properties
+
+### static [ArrayEquality](API-Json#arrayequality) DefaultArrayEquality { get; set; }
+
+Defines a default value for [EqualityStandard](API-Json#arrayequality-equalitystandard--get-set-).
+The default is [ArrayEquality.SequenceEqual](API-Json#sequenceequal).
+
+### static [DuplicateKeyBehavior](API-Json#duplicatekeybehavior) DuplicateKeyBehavior { get; set; }
+
+Defines the how duplicate keys are handled for [JsonObject](API-Json#jsonobject)s.
+The default is [DuplicateKeyBehavior.Throw](API-Json#throw).
+
+### static char PrettyPrintIndentChar { get; set; }
+
+Determines the indention character to use when calling Manatee.Json.JsonValue.GetIndentedString(System.Int32).
+The default is a single tab.
+
+### static bool ThrowOnIncorrectTypeAccess { get; set; }
+
+Defines whether [JsonValue](API-Json#jsonvalue) should throw an exception when being accessed by the
+wrong accessory type (e.g. accessing an array as a boolean). The default is true.
+
 # DuplicateKeyBehavior
 
 Defines behavior of [JsonObject](API-Json#jsonobject) when adding items at already exist.
@@ -596,4 +705,22 @@ Thrown when an input string contains a syntax error while parsing a [JsonObject]
 - Object
 - Exception
 - JsonSyntaxException
+
+## Properties
+
+### string Message { get; }
+
+Gets a message that describes the current exception.
+
+#### Returns
+
+The error message that explains the reason for the exception, or an empty string(&quot;&quot;).
+
+#### Filterpriority
+
+1
+
+### string Path { get; }
+
+Gets the path up to the point at which the error was found.
 

@@ -10,6 +10,24 @@ Defines a type for all schema to implement.
 
 - IJsonSchema
 
+## Properties
+
+### System.Uri DocumentPath { get; set; }
+
+Identifies the physical path for the schema document (may be different than the ID).
+
+### string Id { get; set; }
+
+Used to specify which this schema defines.
+
+### string Schema { get; set; }
+
+Used to specify a schema which contains the definitions used by this schema.
+
+#### Remarks
+
+if left null, the default of http://json-schema.org/draft-04/schema# is used.
+
 ## Methods
 
 ### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
@@ -53,6 +71,16 @@ The name of the property that failed.
 
 A message explaining the error.
 
+## Properties
+
+### IEnumerable&lt;SchemaValidationError&gt; Errors { get; }
+
+Gets a collection of any errors which may have occurred during validation.
+
+### bool Valid { get; }
+
+Gets whether the validation was successful.
+
 # SchemaValidationError
 
 Represents a single schema validation error.
@@ -65,6 +93,16 @@ Represents a single schema validation error.
 
 - Object
 - SchemaValidationError
+
+## Properties
+
+### string Message { get; }
+
+A message indicating the failure.
+
+### string PropertyName { get; }
+
+The property or property path which failed validation.
 
 ## Methods
 
@@ -138,6 +176,20 @@ Defines options associated with JSON Schema.
 
 - Object
 - JsonSchemaOptions
+
+## Properties
+
+### static Func&lt;string, string&gt; Download { get; set; }
+
+Gets and sets a method used to download online schema.
+
+### static bool EnforceReadOnly { get; set; }
+
+Gets or sets whether the &quot;readOnly&quot; schema keyword should be enforced. The default is true.
+
+### static bool ValidateFormat { get; set; }
+
+Gets or sets whether the &quot;format&quot; schema keyword should be validated. The default is true.
 
 # JsonSchemaFactory
 
@@ -327,6 +379,40 @@ Thrown when *reference* is null.
 
 Thrown when *reference* is empty or whitespace or
 when *baseSchemaType* is not [JsonSchema04](API-Schema-4#jsonschema04) or [JsonSchema06](API-Schema-6#jsonschema06).
+
+## Properties
+
+### [IJsonSchema](API-Schema#ijsonschema) Base { get; set; }
+
+Provides a mechanism to include sibling keywords alongside $ref.
+
+### System.Uri DocumentPath { get; set; }
+
+Identifies the physical path for the schema document (may be different than the ID).
+
+### string Id { get; set; }
+
+Used to specify which this schema defines.
+
+### string Reference { get; }
+
+Defines the reference in respect to the root schema.
+
+### [IJsonSchema](API-Schema#ijsonschema) Resolved { get; }
+
+Exposes the schema at the references location.
+
+#### Remarks
+
+The Manatee.Json.Schema.JsonSchemaReference._Resolve(Manatee.Json.JsonValue) method must first be called.
+
+### string Schema { get; set; }
+
+Used to specify a schema which contains the definitions used by this schema.
+
+#### Remarks
+
+if left null, the default of http://json-schema.org/draft-04/schema# is used.
 
 ## Methods
 

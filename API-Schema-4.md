@@ -25,6 +25,157 @@ Defines the Draft-04 Schema as presented at http://json-schema.org/draft-04/sche
 
 Defines the root reference schema for [JsonSchema04](API-Schema-4#jsonschema04).
 
+## Properties
+
+### [AdditionalItems](API-Schema-Misc#additionalitems) AdditionalItems { get; set; }
+
+Defines any additional items to be expected by this schema.
+
+### [AdditionalProperties](API-Schema-Misc#additionalproperties) AdditionalProperties { get; set; }
+
+Defines any additional properties to be expected by this schema.
+
+### IEnumerable&lt;IJsonSchema&gt; AllOf { get; set; }
+
+A collection of required schema which must be satisfied.
+
+### IEnumerable&lt;IJsonSchema&gt; AnyOf { get; set; }
+
+A collection of schema options.
+
+### [JsonValue](API-Json#jsonvalue) Default { get; set; }
+
+The default value for this schema.
+
+#### Remarks
+
+The default value is defined as a JSON value which may need to be deserialized
+to a .Net data structure.
+
+### Dictionary&lt;string, IJsonSchema&gt; Definitions { get; set; }
+
+Defines a collection of schema type definitions.
+
+### IEnumerable&lt;IJsonSchemaDependency&gt; Dependencies { get; set; }
+
+Defines property dependencies.
+
+### string Description { get; set; }
+
+Defines a description for this schema.
+
+### System.Uri DocumentPath { get; set; }
+
+Identifies the physical path for the schema document (may be different than the ID).
+
+### IEnumerable&lt;EnumSchemaValue&gt; Enum { get; set; }
+
+A collection of acceptable values.
+
+### bool? ExclusiveMaximum { get; set; }
+
+Defines whether the maximum value is itself acceptable.
+
+### bool? ExclusiveMinimum { get; set; }
+
+Defines whether the minimum value is itself acceptable.
+
+### [JsonObject](API-Json#jsonobject) ExtraneousDetails { get; set; }
+
+Gets other, non-schema-defined properties.
+
+### [StringFormat](API-Schema-Misc#stringformat) Format { get; set; }
+
+Defines a required format for the string.
+
+### string Id { get; set; }
+
+Used to specify which this schema defines.
+
+### [IJsonSchema](API-Schema#ijsonschema) Items { get; set; }
+
+Defines the schema for the items contained in the array.
+
+### double? Maximum { get; set; }
+
+Defines a maximum acceptable value.
+
+### uint? MaxItems { get; set; }
+
+Defines a maximum number of items required for the array.
+
+### uint? MaxLength { get; set; }
+
+Defines a maximum acceptable length.
+
+### uint? MaxProperties { get; set; }
+
+Defines a maximum acceptable length.
+
+### double? Minimum { get; set; }
+
+Defines a minimum acceptable value.
+
+### uint? MinItems { get; set; }
+
+Gets and sets a minimum number of items required for the array.
+
+### uint? MinLength { get; set; }
+
+Defines a minimum acceptable length.
+
+### uint? MinProperties { get; set; }
+
+Defines a minimum acceptable length.
+
+### double? MultipleOf { get; set; }
+
+Defines a divisor for acceptable values.
+
+### [IJsonSchema](API-Schema#ijsonschema) Not { get; set; }
+
+A collection of schema which must not be satisfied.
+
+### IEnumerable&lt;IJsonSchema&gt; OneOf { get; set; }
+
+A collection of schema options.
+
+### string Pattern { get; set; }
+
+Defines a System.Text.RegularExpressions.Regex pattern for to which the value must adhere.
+
+### Dictionary&lt;Regex, IJsonSchema&gt; PatternProperties { get; set; }
+
+Defines additional properties based on regular expression matching of the property name.
+
+### Dictionary&lt;string, IJsonSchema&gt; Properties { get; set; }
+
+Defines a collection of properties expected by this schema.
+
+### IEnumerable&lt;string&gt; Required { get; set; }
+
+A collection of property names that are required.
+
+### string Schema { get; set; }
+
+Used to specify a schema which contains the definitions used by this schema.
+
+#### Remarks
+
+if left null, the default of http://json-schema.org/draft-04/schema# is used.
+
+### string Title { get; set; }
+
+Defines a title for this schema.
+
+### [JsonSchemaType](API-Schema#jsonschematype) Type { get; set; }
+
+The JSON Schema type which defines this schema.
+
+### bool? UniqueItems { get; set; }
+
+Defines whether the array should contain only unique items.
+
 ## Methods
 
 ### bool Equals(IJsonSchema other)

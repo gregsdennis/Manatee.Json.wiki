@@ -442,3 +442,21 @@ Thrown when an input string contains a syntax error while parsing a [JsonPath](A
 - Exception
 - JsonPathSyntaxException
 
+## Properties
+
+### string Message { get; }
+
+Gets a message that describes the current exception.
+
+#### Returns
+
+The error message that explains the reason for the exception, or an empty string(&quot;&quot;).
+
+#### Filterpriority
+
+1
+
+### string Path { get; }
+
+Gets the path up to the point at which the error was found.
+
