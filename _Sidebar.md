@@ -18,6 +18,7 @@
     - [Extensions](API-JsonExtensions)
 - [JsonSerializer](API-Serializer)
     - [Options](API-Serializer-Options)
+- [JsonPatch](API-Patch)
 - [JsonPath](API-Path)
 - [JsonPointer](API-Pointer)
 - [JsonSchema](API-Schema)
@@ -25,4 +26,4 @@
     - [Draft 6](API-Schema-6)
     - [Draft 7](API-Schema-7)
     - [Miscellaneous](API-Schema-Misc)
-- [Transforms](API-Transform)
+- [Transforms](API-Transforms)
