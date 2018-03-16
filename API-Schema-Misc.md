@@ -383,7 +383,7 @@ serialization of values.
 
 **Returns:** The [JsonValue](API-Json#jsonvalue) representation of the object.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 
@@ -409,7 +409,7 @@ Defines properties and methods required to represent dependencies within JSON Sc
 
 Gets the JSON data to be used as the value portion in the dependency list of the schema.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 
@@ -458,7 +458,7 @@ Additional property dependencies.
 
 Gets the JSON data to be used as the value portion in the dependency list of the schema.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 
@@ -503,7 +503,7 @@ The schema which must be validated.
 
 Gets the JSON data to be used as the value portion in the dependency list of the schema.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 
@@ -565,7 +565,7 @@ serialization of values.
 
 **Returns:** The [JsonValue](API-Json#jsonvalue) representation of the object.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 

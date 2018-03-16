@@ -10,7 +10,7 @@ Defines a type for all schema to implement.
 
 ## Methods
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 
@@ -23,6 +23,102 @@ A [JsonValue](API-Json#jsonvalue)
 The root schema serialized to a [JsonValue](API-Json#jsonvalue). Used internally for resolving references.
 
 **Returns:** The results of the validation.
+
+# SchemaValidationResults
+
+Contains the results of schema validation.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- SchemaValidationResults
+
+## Constructors
+
+### SchemaValidationResults(string propertyName, string message)
+
+Creates an instance of [SchemaValidationResults](API-Schema#schemavalidationresults).
+
+**Parameter:** propertyName
+
+The name of the property that failed.
+
+**Parameter:** message
+
+A message explaining the error.
+
+# SchemaValidationError
+
+Represents a single schema validation error.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- SchemaValidationError
+
+## Methods
+
+### bool Equals(SchemaValidationError other)
+
+Indicates whether the current object is equal to another object of the same type.
+
+**Parameter:** other
+
+An object to compare with this object.
+
+**Returns:** true if the current object is equal to the *other* parameter; otherwise, false.
+
+### bool Equals(Object obj)
+
+Determines whether the specified System.Object is equal to the current System.Object.
+
+**Parameter:** obj
+
+The object to compare with the current object.
+
+**Returns:** true if the specified System.Object is equal to the current System.Object; otherwise, false.
+
+#### Filterpriority
+
+2
+
+### bool Equals(Object obj)
+
+Determines whether the specified System.Object is equal to the current System.Object.
+
+**Parameter:** obj
+
+The object to compare with the current object.
+
+**Returns:** true if the specified System.Object is equal to the current System.Object; otherwise, false.
+
+#### Filterpriority
+
+2
+
+### int GetHashCode()
+
+Serves as a hash function for a particular type.
+
+**Returns:** A hash code for the current System.Object.
+
+#### Filterpriority
+
+2
+
+### string ToString()
+
+Returns a string that represents the current object.
+
+**Returns:** A string that represents the current object.
+
+#### Filterpriority
+
+2
 
 # JsonSchemaFactory
 
@@ -279,7 +375,7 @@ serialization of values.
 
 **Returns:** The [JsonValue](API-Json#jsonvalue) representation of the object.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 
@@ -387,7 +483,7 @@ The JSON instance.
 
 **Returns:** true if the validatory should execute; otherwise false.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(IJsonSchema schema, JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(IJsonSchema schema, JsonValue json, JsonValue root)
 
 Performs validations of a schema property on a JSON instance.
 
@@ -404,5 +500,5 @@ The JSON instance.
 The root schema serialized to a [JsonValue](API-Json#jsonvalue). Used resolving references.
 Pass this to any subschema validations that need to be performed.
 
-**Returns:** A Manatee.Json.Schema.SchemaValidationResults instance.
+**Returns:** A [SchemaValidationResults](API-Schema#schemavalidationresults) instance.
 

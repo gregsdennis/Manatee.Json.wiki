@@ -97,7 +97,7 @@ serialization of values.
 
 **Returns:** The [JsonValue](API-Json#jsonvalue) representation of the object.
 
-### Manatee.Json.Schema.SchemaValidationResults Validate(JsonValue json, JsonValue root)
+### [SchemaValidationResults](API-Schema#schemavalidationresults) Validate(JsonValue json, JsonValue root)
 
 Validates a [JsonValue](API-Json#jsonvalue) against the schema.
 

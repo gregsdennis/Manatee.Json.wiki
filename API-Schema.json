@@ -6,6 +6,14 @@
 		},
 		{
 			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.Schema.SchemaValidationResults"
+		},
+		{
+			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.Schema.SchemaValidationError"
+		},
+		{
+			"assembly": "Manatee.Json",
 			"type": "Manatee.Json.Schema.JsonSchemaFactory"
 		},
 		{
