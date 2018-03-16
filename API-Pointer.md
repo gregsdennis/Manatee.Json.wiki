@@ -4,6 +4,8 @@ Represents a JSON Pointer.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Pointer
+
 **Inheritance hierarchy:**
 
 - Object
@@ -53,6 +55,8 @@ Returns a string that represents the current object.
 Provides results for a JSON Pointer evaluation.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Pointer
 
 **Inheritance hierarchy:**
 

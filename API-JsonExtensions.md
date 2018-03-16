@@ -4,6 +4,8 @@ These extension methods cover LINQ compatibility.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -35,6 +37,8 @@ serialization of values.
 Contains functionality to map JSON values to XML constructs.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json
 
 **Inheritance hierarchy:**
 

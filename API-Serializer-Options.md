@@ -4,6 +4,8 @@ Represents a set of behavior options for the [JsonSerializer](API-Serializer#jso
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -37,6 +39,8 @@ contains invalid property keys.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -59,6 +63,8 @@ Deserializer will throw an exception when an invalid property key is found.
 Available formatting options for serializing DateTime objects.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
 
 **Inheritance hierarchy:**
 
@@ -91,6 +97,8 @@ Output is formatted using the Manatee.Json.Serialization.JsonSerializerOptions.C
 Enumerates serialization formats for enumerations.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
 
 **Inheritance hierarchy:**
 
@@ -125,6 +133,8 @@ Enumerates serialization behaviors for saving type names.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -156,6 +166,8 @@ Enumerates the types of properties which are automatically serialized.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -182,6 +194,8 @@ Indicates that both read-only and read/write properties will be serialized.
 Defines methods required to resolved instances for deserialization.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
 
 **Inheritance hierarchy:**
 

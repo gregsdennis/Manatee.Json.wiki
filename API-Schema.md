@@ -4,6 +4,8 @@ Defines a type for all schema to implement.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - IJsonSchema
@@ -30,6 +32,8 @@ Contains the results of schema validation.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -54,6 +58,8 @@ A message explaining the error.
 Represents a single schema validation error.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 
@@ -125,6 +131,8 @@ Returns a string that represents the current object.
 Defines methods to build schema objects.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 
@@ -198,6 +206,8 @@ system.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -239,6 +249,8 @@ Thrown when a schema could not be loaded.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -250,6 +262,8 @@ Thrown when a schema could not be loaded.
 Defines a reference to a schema.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 
@@ -395,6 +409,8 @@ Defines the recognized schema data types.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -442,6 +458,8 @@ Provides the validation system with validators.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -462,6 +480,8 @@ Registers a new validator to be executed during schema validation.
 Performs validations for a single schema property.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 

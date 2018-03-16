@@ -4,6 +4,8 @@ Defines various string formatting types used for StringSchema validation.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -79,6 +81,8 @@ Defines possible values for the draft-07 JSON Schema property Manatee.Json.Schem
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -121,6 +125,8 @@ Indicates an x-token encoding.
 Defines additional items for array-type schemas.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 
@@ -227,6 +233,8 @@ Defines additional properties for object-specific schemas.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -332,6 +340,8 @@ Defines a single schema enumeration value.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -399,6 +409,8 @@ Defines properties and methods required to represent dependencies within JSON Sc
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - IJsonSchemaDependency
@@ -428,6 +440,8 @@ The root schema serialized to a [JsonValue](API-Json#jsonvalue). Used internally
 Declares a dependency that is based on the presence of other properties in the JSON.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 
@@ -478,6 +492,8 @@ Creates a dependency that is based on a secondary schema.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object
@@ -522,6 +538,8 @@ The root schema serialized to a [JsonValue](API-Json#jsonvalue). Used internally
 Represents a collection of schemata.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Schema
 
 **Inheritance hierarchy:**
 

@@ -4,6 +4,8 @@ Serializes and deserializes objects and types to and from JSON structures.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -89,6 +91,8 @@ Provides implementers the option to set a preferred method for serialization.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - IJsonSerializable
@@ -125,6 +129,8 @@ Applied to properties to indicate that they are not to be serialized.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -136,6 +142,8 @@ Applied to properties to indicate that they are not to be serialized.
 Allows the user to specify how a property is mapped during serialization.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
 
 **Inheritance hierarchy:**
 
@@ -159,6 +167,8 @@ Indicates that a type should be validated by a JSON Schema before deserializing.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -180,6 +190,8 @@ The source of the schema.
 Thrown when an error occurs during serialization or deserialization.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
 
 **Inheritance hierarchy:**
 
@@ -212,6 +224,8 @@ which are not valid for the type requested.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Serialization
+
 **Inheritance hierarchy:**
 
 - Object
@@ -223,6 +237,8 @@ which are not valid for the type requested.
 Thrown when a type cannot be instantiated.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
 
 **Inheritance hierarchy:**
 

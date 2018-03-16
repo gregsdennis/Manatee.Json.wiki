@@ -4,6 +4,8 @@ Provides primary functionality for JSON Path objects.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Path
+
 **Inheritance hierarchy:**
 
 - Object
@@ -106,6 +108,8 @@ Returns a string that represents the current object.
 Provides methods to be used when working with JSON Paths.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Path
 
 **Inheritance hierarchy:**
 
@@ -274,6 +278,8 @@ Provides extension methods which can be used within array and search JSON Path q
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Path
+
 **Inheritance hierarchy:**
 
 - Object
@@ -322,6 +328,8 @@ The name of the property.
 Provides extension methods which can be used within array and search JSON Path queries.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Path
 
 **Inheritance hierarchy:**
 
@@ -425,6 +433,8 @@ The name of the property.
 Thrown when an input string contains a syntax error while parsing a [JsonPath](API-Path#jsonpath).
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Path
 
 **Inheritance hierarchy:**
 

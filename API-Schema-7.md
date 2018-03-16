@@ -4,6 +4,8 @@ Provides base functionality for the basic [IJsonSchema](API-Schema#ijsonschema) 
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json.Schema
+
 **Inheritance hierarchy:**
 
 - Object

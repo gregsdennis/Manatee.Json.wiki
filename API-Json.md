@@ -4,6 +4,8 @@ Represents a JSON value.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -225,6 +227,8 @@ Specifies various types of values for use in a JSON key:value pair.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -264,6 +268,8 @@ Thrown when a value is accessed via the incorrect type accessor.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -277,6 +283,8 @@ Thrown when a value is accessed via the incorrect type accessor.
 Represents a collection of key:value pairs in a JSON structure.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json
 
 **Inheritance hierarchy:**
 
@@ -414,6 +422,8 @@ Represents a collection of JSON values.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -516,6 +526,8 @@ Provides some configurability around the basic JSON entities.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -526,6 +538,8 @@ Provides some configurability around the basic JSON entities.
 Defines behavior of [JsonObject](API-Json#jsonobject) when adding items at already exist.
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json
 
 **Inheritance hierarchy:**
 
@@ -550,6 +564,8 @@ Defines different kinds of array equality.
 
 **Assembly:** Manatee.Json.dll
 
+**Namespace:** Manatee.Json
+
 **Inheritance hierarchy:**
 
 - Object
@@ -572,6 +588,8 @@ Defines that all elements in both arrays much match, but may appear in any seque
 Thrown when an input string contains a syntax error while parsing a [JsonObject](API-Json#jsonobject), [JsonArray](API-Json#jsonarray), or [JsonValue](API-Json#jsonvalue).
 
 **Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json
 
 **Inheritance hierarchy:**
 
