@@ -18,15 +18,19 @@
 		},
 		{
 			"assembly": "Manatee.Json",
-			"type": "Manatee.Json.DuplicateKeyBehavior"
-		},
-		{
-			"assembly": "Manatee.Json",
 			"type": "Manatee.Json.JsonArray"
 		},
 		{
 			"assembly": "Manatee.Json",
-			"type":"Manatee.Json.ArrayEquality"
+			"type": "Manatee.Json.JsonOptions"
+		},
+		{
+			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.DuplicateKeyBehavior"
+		},
+		{
+			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.ArrayEquality"
 		},
 		{
 			"assembly": "Manatee.Json",

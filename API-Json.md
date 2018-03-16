@@ -408,29 +408,6 @@ Creates a string representation of the JSON data.
 Passing the returned string back into the parser will result in a copy of
 this JSON object.
 
-# DuplicateKeyBehavior
-
-Defines behavior of [JsonObject](API-Json#jsonobject) when adding items at already exist.
-
-**Assembly:** Manatee.Json.dll
-
-**Inheritance hierarchy:**
-
-- Object
-- ValueType
-- Enum
-- DuplicateKeyBehavior
-
-## Fields
-
-### Throw
-
-Throw an exception.
-
-### Overwrite
-
-Overwrite the existing item.
-
 # JsonArray
 
 Represents a collection of JSON values.
@@ -532,6 +509,40 @@ Creates a string representation of the JSON data.
 
 Passing the returned string back into the parser will result in a copy of
 this Json array.
+
+# JsonOptions
+
+Provides some configurability around the basic JSON entities.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- JsonOptions
+
+# DuplicateKeyBehavior
+
+Defines behavior of [JsonObject](API-Json#jsonobject) when adding items at already exist.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- Object
+- ValueType
+- Enum
+- DuplicateKeyBehavior
+
+## Fields
+
+### Throw
+
+Throw an exception.
+
+### Overwrite
+
+Overwrite the existing item.
 
 # ArrayEquality
 

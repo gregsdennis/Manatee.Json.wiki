@@ -6,6 +6,10 @@
 		},
 		{
 			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.Serialization.IJsonSerializable"
+		},
+		{
+			"assembly": "Manatee.Json",
 			"type": "Manatee.Json.Serialization.JsonIgnoreAttribute"
 		},
 		{

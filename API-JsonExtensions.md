@@ -15,7 +15,7 @@ These extension methods cover LINQ compatibility.
 
 Deserializes a [JsonValue](API-Json#jsonvalue) to its equivalent object.
 
-**Type Parameter:** T : class, Manatee.Json.Serialization.IJsonSerializable, new()
+**Type Parameter:** T : class, [IJsonSerializable](API-Serializer#ijsonserializable), new()
 
 The type of object
 

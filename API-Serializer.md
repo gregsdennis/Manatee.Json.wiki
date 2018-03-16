@@ -83,6 +83,42 @@ The type to serialize.
 
 **Returns:** The JSON representation of the type.
 
+# IJsonSerializable
+
+Provides implementers the option to set a preferred method for serialization.
+
+**Assembly:** Manatee.Json.dll
+
+**Inheritance hierarchy:**
+
+- IJsonSerializable
+
+## Methods
+
+### void FromJson(JsonValue json, JsonSerializer serializer)
+
+Builds an object from a [JsonValue](API-Json#jsonvalue).
+
+**Parameter:** json
+
+The [JsonValue](API-Json#jsonvalue) representation of the object.
+
+**Parameter:** serializer
+
+The [JsonSerializer](API-Serializer#jsonserializer) instance to use for additional
+serialization of values.
+
+### [JsonValue](API-Json#jsonvalue) ToJson(JsonSerializer serializer)
+
+Converts an object to a [JsonValue](API-Json#jsonvalue).
+
+**Parameter:** serializer
+
+The [JsonSerializer](API-Serializer#jsonserializer) instance to use for additional
+serialization of values.
+
+**Returns:** The [JsonValue](API-Json#jsonvalue) representation of the object.
+
 # JsonIgnoreAttribute
 
 Applied to properties to indicate that they are not to be serialized.
