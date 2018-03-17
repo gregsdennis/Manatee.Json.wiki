@@ -13,7 +13,7 @@ These extension methods cover LINQ compatibility.
 
 ## Methods
 
-### static FromJson&lt;T&gt;(JsonObject json, JsonSerializer serializer)
+### static T FromJson&lt;T&gt;(JsonObject json, JsonSerializer serializer)
 
 Deserializes a [JsonValue](API-Json#jsonvalue) to its equivalent object.
 

@@ -285,7 +285,7 @@ Defines methods required to resolved instances for deserialization.
 
 ## Methods
 
-### Resolve&lt;T&gt;()
+### T Resolve&lt;T&gt;()
 
 Resolves an instance of the given type.
 

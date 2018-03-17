@@ -27,7 +27,7 @@ Gets or sets a set of options for this serializer.
 
 ## Methods
 
-### Deserialize&lt;T&gt;(JsonValue json)
+### T Deserialize&lt;T&gt;(JsonValue json)
 
 Deserializes a JSON structure to an object of the appropriate type.
 
