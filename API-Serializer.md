@@ -13,11 +13,11 @@ Serializes and deserializes objects and types to and from JSON structures.
 
 ## Properties
 
-### Manatee.Json.Serialization.AbstractionMap AbstractionMap { get; set; }
+### [AbstractionMap](API-Serializer#abstractionmap) AbstractionMap { get; set; }
 
 Gets or sets the abstraction map used by this serializer.
 
-### Manatee.Json.Serialization.CustomSerializations CustomSerializations { get; set; }
+### [CustomSerializations](API-Serializer#customserializations) CustomSerializations { get; set; }
 
 Gets or sets the set of custom serializations supported by this serializer.
 
@@ -98,6 +98,159 @@ Serializes the public static properties of a type to a JSON structure.
 The type to serialize.
 
 **Returns:** The JSON representation of the type.
+
+# AbstractionMap
+
+Provides an interface to map abstract and interface types to
+concrete types for object instantiation during deserialization.
+
+**Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
+
+**Inheritance hierarchy:**
+
+- Object
+- AbstractionMap
+
+## Constructors
+
+### AbstractionMap()
+
+Creates a new [AbstractionMap](API-Serializer#abstractionmap) instance.
+
+### AbstractionMap(AbstractionMap other)
+
+Creates a new [AbstractionMap](API-Serializer#abstractionmap) instance using another as a basis.
+
+**Parameter:** other
+
+## Properties
+
+### static [AbstractionMap](API-Serializer#abstractionmap) Default { get; }
+
+Provides a default abstraction map for new [JsonSerializer](API-Serializer#jsonserializer) instances.
+
+## Methods
+
+### Type GetMap(Type type)
+
+Retrieves the map setting for an abstraction type.
+
+**Parameter:** type
+
+The abstraction type.
+
+**Returns:** The mapped type if a mapping exists; otherwise the abstraction type.
+
+### void Map&lt;TAbstract, TConcrete&gt;(MapBaseAbstractionBehavior mappingBehavior)
+
+Applies a mapping from an abstraction to a concrete type.
+
+**Type Parameter:** TAbstract (no constraints)
+
+The abstract type.
+
+**Type Parameter:** TConcrete : class, TAbstract, new()
+
+The concrete type.
+
+**Parameter:** mappingBehavior
+
+The mapping behavior.
+
+**Exception:** Manatee.Json.Serialization.JsonTypeMapException`2
+
+Thrown if TConcrete is an
+abstract class or an interface.
+
+### void MapGeneric(Type tAbstract, Type tConcrete, MapBaseAbstractionBehavior mappingBehavior)
+
+Applies a mapping from an open generic abstraction to an open generic concrete type.
+
+**Parameter:** tAbstract
+
+The abstract type.
+
+**Parameter:** tConcrete
+
+The concrete type.
+
+**Parameter:** mappingBehavior
+
+The mapping behavior.
+
+**Exception:** Manatee.Json.Serialization.JsonTypeMapException
+
+Thrown if *tConcrete* is an
+abstract class or an interface or if *tConcrete* does not inherit
+from *tAbstract*.
+
+### void RemoveMap&lt;TAbstract&gt;(bool removeRelated)
+
+Removes a previously-assigned mapping.
+
+**Type Parameter:** TAbstract (no constraints)
+
+The type to remove.
+
+**Parameter:** removeRelated
+
+Optionally removes mappings of base and related interface types.
+
+# CustomSerializations
+
+Manages methods for serializing object types which do not implement [IJsonSerializable](API-Serializer#ijsonserializable) and
+cannot be automatically serialized.
+
+**Assembly:** Manatee.Json.dll
+
+**Namespace:** Manatee.Json.Serialization
+
+**Inheritance hierarchy:**
+
+- Object
+- CustomSerializations
+
+## Constructors
+
+### CustomSerializations()
+
+Creates a new [CustomSerializations](API-Serializer#customserializations) instance.
+
+### CustomSerializations(CustomSerializations other)
+
+Creates a new [CustomSerializations](API-Serializer#customserializations) instance using another as a basis.
+
+**Parameter:** other
+
+## Properties
+
+### static [CustomSerializations](API-Serializer#customserializations) Default { get; }
+
+Provides a default custom serialization set for new [JsonSerializer](API-Serializer#jsonserializer) instances.
+
+## Methods
+
+### bool IsRegistered&lt;T&gt;()
+
+Gets whether a given type has been entered into the registry.
+
+**Type Parameter:** T (no constraints)
+
+The type.
+
+**Returns:** True if an entry exists for the type; otherwise false.
+
+### bool IsRegistered(Type type)
+
+Gets whether a given type has been entered into the registry.
+
+**Parameter:** type
+
+The type.
+
+**Returns:** True if an entry exists for the type; otherwise false.
 
 # IJsonSerializable
 

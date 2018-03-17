@@ -6,6 +6,14 @@
 		},
 		{
 			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.Serialization.AbstractionMap"
+		},
+		{
+			"assembly": "Manatee.Json",
+			"type": "Manatee.Json.Serialization.CustomSerializations"
+		},
+		{
+			"assembly": "Manatee.Json",
 			"type": "Manatee.Json.Serialization.IJsonSerializable"
 		},
 		{
